@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Shunt</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B4F6C"/><stop offset="1" stop-color="#062B3D"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="url(#g)"/>
+<g transform="translate(128 131) scale(.72) translate(-128 -133)">
+<path fill="#7FD0FF" d="M70 48a14 14 0 0 1 28 0v86H70zM114 76a14 14 0 0 1 28 0v58h-28zM158 104a14 14 0 0 1 28 0v30h-28z"/>
+<path fill="#fff" stroke="#fff" d="M64 154h128l-64 64z" stroke-width="18" stroke-linejoin="round"/>
+</g></svg>

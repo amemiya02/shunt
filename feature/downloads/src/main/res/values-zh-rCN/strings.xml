@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Top area -->
+    <string name="downloads_title_active">进行中</string>
+    <string name="downloads_title_completed">已完成</string>
+    <string name="downloads_new">新建</string>
+    <string name="downloads_new_download">新建下载</string>
+    <string name="downloads_pause_all">全部暂停</string>
+    <string name="downloads_resume_all">全部继续</string>
+    <string name="downloads_aggregate_down">↓ %1$s</string>
+    <string name="downloads_aggregate_up">↑ %1$s</string>
+    <string name="downloads_idle">空闲</string>
+    <plurals name="downloads_running_count">
+        <item quantity="other">%d 个下载中</item>
+    </plurals>
+    <plurals name="downloads_completed_summary">
+        <item quantity="other">%1$d 个文件 · %2$s</item>
+    </plurals>
+    <plurals name="downloads_selected_count">
+        <item quantity="other">已选择 %d 项</item>
+    </plurals>
+    <string name="downloads_clear_selection">取消选择</string>
+    <string name="downloads_select_all">全选</string>
+
+    <!-- Actions -->
+    <string name="downloads_pause">暂停</string>
+    <string name="downloads_resume">继续</string>
+    <string name="downloads_retry">重试</string>
+    <string name="downloads_refresh_link">刷新链接</string>
+    <string name="downloads_open">打开</string>
+    <string name="downloads_share">分享</string>
+    <string name="downloads_copy_link">复制链接</string>
+    <string name="downloads_remove">移除</string>
+    <string name="downloads_remove_ellipsis">移除…</string>
+    <string name="downloads_more_options">更多选项</string>
+    <string name="downloads_back">返回</string>
+    <string name="downloads_close_details">关闭详情</string>
+    <string name="downloads_select">选择</string>
+    <string name="downloads_show_details">查看详情</string>
+    <string name="downloads_play_while_downloading">边下边播</string>
+
+    <!-- Status -->
+    <string name="downloads_status_queued">排队中</string>
+    <string name="downloads_status_running">下载中</string>
+    <string name="downloads_status_paused">已暂停</string>
+    <string name="downloads_status_waiting_network">等待网络</string>
+    <string name="downloads_status_needs_refresh">链接已过期</string>
+    <string name="downloads_status_postprocessing">正在合并</string>
+    <string name="downloads_status_seeding">做种中</string>
+    <string name="downloads_status_completed">已完成</string>
+    <string name="downloads_status_failed">失败</string>
+
+    <!-- Telemetry -->
+    <string name="downloads_progress_of">%1$s / %2$s</string>
+    <string name="downloads_percent">%1$s%%</string>
+    <string name="downloads_connections_short">%1$d 连接</string>
+    <plurals name="downloads_peers_short">
+        <item quantity="other">%d 个节点</item>
+    </plurals>
+    <string name="downloads_eta_left">剩余 %1$s</string>
+    <string name="downloads_unknown_size">大小未知</string>
+    <string name="downloads_separator">" · "</string>
+    <string name="downloads_bar_state">%1$s，%2$s</string>
+
+    <!-- Errors -->
+    <string name="downloads_error_network_title">网络连接中断</string>
+    <string name="downloads_error_network_body">传输过程中网络中断。重试会从上次保存的位置继续。</string>
+    <string name="downloads_error_http_title">服务器拒绝了请求</string>
+    <string name="downloads_error_http_body">服务器返回了错误状态码，通常是暂时的，请稍后重试。</string>
+    <string name="downloads_error_expired_title">链接已过期</string>
+    <string name="downloads_error_expired_body">服务器不再接受此链接（401/403/410）。请从原网页获取新链接，已下载的进度会保留。</string>
+    <string name="downloads_error_disk_title">存储空间不足</string>
+    <string name="downloads_error_disk_body">剩余空间不足，无法继续。请清理空间后重试。</string>
+    <string name="downloads_error_io_title">无法写入文件</string>
+    <string name="downloads_error_io_body">写入存储失败。请确认下载目录仍可用，然后重试。</string>
+    <string name="downloads_error_changed_title">服务器上的文件已变更</string>
+    <string name="downloads_error_changed_body">远端文件与已下载部分不一致。请刷新链接进行校验，或移除任务后重新下载。</string>
+    <string name="downloads_error_unsupported_title">不受支持</string>
+    <string name="downloads_error_unsupported_body">Shunt 无法下载此类资源。</string>
+    <string name="downloads_error_cancelled_title">已停止</string>
+    <string name="downloads_error_cancelled_body">传输在完成前被停止。</string>
+    <string name="downloads_error_checksum_title">校验值不匹配</string>
+    <string name="downloads_error_checksum_body">下载完成的文件与预期校验值不一致，可能已损坏或被篡改。请重新下载。</string>
+    <string name="downloads_error_permission_title">无法访问下载目录</string>
+    <string name="downloads_error_permission_body">Shunt 无法写入下载目录。请在设置中检查存储权限，然后重试。</string>
+    <string name="downloads_error_unknown_title">出现错误</string>
+    <string name="downloads_error_unknown_body">传输意外停止，重试通常可以解决。</string>
+
+    <!-- Empty states -->
+    <string name="downloads_empty_active_title">暂无进行中的任务</string>
+    <string name="downloads_empty_active_hint">粘贴链接、从浏览器分享，或打开磁力链接即可开始。</string>
+    <string name="downloads_empty_completed_title">还没有已完成的下载</string>
+    <string name="downloads_empty_completed_hint">下载完成的文件会出现在这里，可直接打开或分享。</string>
+    <string name="downloads_detail_placeholder">选择一个任务以查看详细数据</string>
+
+    <!-- Remove dialog -->
+    <plurals name="downloads_remove_title">
+        <item quantity="other">移除 %d 个下载？</item>
+    </plurals>
+    <plurals name="downloads_remove_body">
+        <item quantity="other">任务将从列表中移除。除非同时删除，磁盘上的文件会保留。</item>
+    </plurals>
+    <string name="downloads_remove_delete_files">同时删除已下载的文件</string>
+    <string name="downloads_remove_and_delete">移除并删除</string>
+    <string name="downloads_cancel">取消</string>
+
+    <!-- Detail -->
+    <string name="downloads_detail_title">任务详情</string>
+    <string name="downloads_stat_size">大小</string>
+    <string name="downloads_stat_downloaded">已下载</string>
+    <string name="downloads_stat_speed">速度</string>
+    <string name="downloads_stat_eta">剩余时间</string>
+    <string name="downloads_stat_connections">连接数</string>
+    <string name="downloads_stat_elapsed">已用时间</string>
+    <string name="downloads_stat_peers">节点</string>
+    <string name="downloads_stat_seeds">种子</string>
+    <string name="downloads_stat_upload">上传速度</string>
+    <string name="downloads_stat_uploaded">已上传</string>
+    <string name="downloads_stat_ratio">分享率</string>
+    <string name="downloads_stat_resumable">断点续传</string>
+    <string name="downloads_stat_chunks">分片</string>
+    <string name="downloads_yes">支持</string>
+    <string name="downloads_no_single_stream">不支持 · 单线程</string>
+    <string name="downloads_field_save_path">保存位置</string>
+    <string name="downloads_field_source">来源链接</string>
+    <string name="downloads_field_page">来源页面</string>
+    <string name="downloads_field_sha256">SHA-256</string>
+    <string name="downloads_field_expected">预期校验值</string>
+    <string name="downloads_copy_value">复制%1$s</string>
+    <string name="downloads_checksum_verified">已校验</string>
+    <string name="downloads_checksum_mismatch">不匹配</string>
+    <string name="downloads_checksum_pending">完成后校验</string>
+    <string name="downloads_speed_header">速度 · 最近 60 秒</string>
+    <string name="downloads_speed_now">当前 %1$s</string>
+    <string name="downloads_speed_peak">峰值 %1$s</string>
+    <string name="downloads_speed_axis_start">−60 秒</string>
+    <string name="downloads_speed_axis_end">现在</string>
+    <string name="downloads_speed_a11y">最近一分钟的下载速度。当前 %1$s，峰值 %2$s。</string>
+    <string name="downloads_segments_header">分段</string>
+    <plurals name="downloads_segments_summary">
+        <item quantity="other">%1$d 段 · %2$d 段活动中</item>
+    </plurals>
+    <string name="downloads_segment_index">#%1$d</string>
+    <string name="downloads_segment_range">%1$s – %2$s</string>
+    <string name="downloads_segment_active">活动中</string>
+    <string name="downloads_peers_header">节点</string>
+    <string name="downloads_peers_empty">当前没有已连接的节点</string>
+    <string name="downloads_peers_error">无法加载节点列表</string>
+    <string name="downloads_kind_http">HTTP</string>
+    <string name="downloads_kind_hls">HLS 流</string>
+    <string name="downloads_kind_dash">DASH 流</string>
+    <string name="downloads_kind_torrent">BT</string>
+    <string name="downloads_kind_sequential">顺序下载</string>
+    <string name="downloads_error_detail">引擎信息</string>
+
+    <!-- Messages -->
+    <string name="downloads_msg_no_app">没有可以打开此文件的应用</string>
+    <string name="downloads_msg_no_player">没有可以播放此流的应用</string>
+    <string name="downloads_msg_missing">文件已不在磁盘上</string>
+    <string name="downloads_msg_folder">该下载是一个文件夹：%1$s</string>
+    <string name="downloads_msg_copied">已复制</string>
+    <string name="downloads_msg_no_stream">暂时无法边下边播</string>
+    <string name="downloads_share_title">分享文件</string>
+    <string name="downloads_clip_label_link">下载链接</string>
+</resources>

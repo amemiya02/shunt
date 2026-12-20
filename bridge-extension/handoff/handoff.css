@@ -1,0 +1,44 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.handoff {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.mark {
+  border-radius: 16px;
+  margin-bottom: 8px;
+}
+
+.subject {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--on-surface-variant);
+}
+
+.banner {
+  text-align: start;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.help {
+  margin-top: 8px;
+}

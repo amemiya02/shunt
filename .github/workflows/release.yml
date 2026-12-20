@@ -1,0 +1,222 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NDK_VERSION: 29.0.14206865
+  BUILD_TOOLS_VERSION: 36.0.0
+  ANDROID_PACKAGES: platform-tools platforms;android-37.2 build-tools;36.0.0 ndk;29.0.14206865
+  RUST_ANDROID_TARGETS: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+  CARGO_NDK_VERSION: 4.1.2
+  WEB_EXT_VERSION: 10.10.0
+
+jobs:
+  release:
+    name: Build, sign and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Read the version from the tag
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' is not vMAJOR.MINOR.PATCH; app/build.gradle.kts derives versionCode from exactly three numbers."
+            exit 1
+          fi
+          if (( BASH_REMATCH[2] > 99 || BASH_REMATCH[3] > 99 )); then
+            echo "::error::MINOR and PATCH must be 0-99 (versionCode = MAJOR*10000 + MINOR*100 + PATCH)."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Restore the release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SHUNT_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SHUNT_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SHUNT_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SHUNT_KEY_PASSWORD }}
+        run: |
+          missing=()
+          [ -n "$KEYSTORE_BASE64" ] || missing+=(SHUNT_KEYSTORE_BASE64)
+          [ -n "$KEYSTORE_PASSWORD" ] || missing+=(SHUNT_KEYSTORE_PASSWORD)
+          [ -n "$KEY_ALIAS" ] || missing+=(SHUNT_KEY_ALIAS)
+          [ -n "$KEY_PASSWORD" ] || missing+=(SHUNT_KEY_PASSWORD)
+          if (( ${#missing[@]} )); then
+            echo "::error::Missing repository secrets: ${missing[*]}. A release is never signed with a debug key; add the secrets and push the tag again."
+            exit 1
+          fi
+          keystore="$RUNNER_TEMP/shunt-release.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode --ignore-garbage > "$keystore"
+          chmod 600 "$keystore"
+          if ! keytool -list -keystore "$keystore" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null; then
+            echo "::error::SHUNT_KEYSTORE_BASE64 / SHUNT_KEYSTORE_PASSWORD / SHUNT_KEY_ALIAS do not open a key in the keystore."
+            exit 1
+          fi
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ${{ env.ANDROID_PACKAGES }}
+          log-accepted-android-sdk-licenses: false
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ env.RUST_ANDROID_TARGETS }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine/http/rust -> target
+          key: android
+          save-if: false
+
+      - name: Install cargo-ndk
+        run: |
+          if ! cargo ndk --version 2>/dev/null | grep -qF "$CARGO_NDK_VERSION"; then
+            cargo install cargo-ndk --version "$CARGO_NDK_VERSION" --locked
+          fi
+
+      # Exported for every later step: Gradle's native build task runs the same script.
+      - name: Locate the NDK
+        run: |
+          ndk="$ANDROID_HOME/ndk/$NDK_VERSION"
+          test -d "$ndk" || { echo "::error::NDK $NDK_VERSION not found in $ANDROID_HOME/ndk"; exit 1; }
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+
+      - name: Build the Rust engine for Android
+        run: engine/http/build-native.sh
+
+      # gradle.properties pins org.gradle.java.home to a developer machine; the Gradle user home
+      # properties file takes precedence, so point it at the runner's JDK 21.
+      - name: Use the runner's JDK for Gradle
+        run: |
+          mkdir -p "$HOME/.gradle"
+          echo "org.gradle.java.home=$JAVA_HOME" >> "$HOME/.gradle/gradle.properties"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Build release APKs
+        env:
+          SHUNT_KEYSTORE_PATH: ${{ runner.temp }}/shunt-release.jks
+          SHUNT_KEYSTORE_PASSWORD: ${{ secrets.SHUNT_KEYSTORE_PASSWORD }}
+          SHUNT_KEY_ALIAS: ${{ secrets.SHUNT_KEY_ALIAS }}
+          SHUNT_KEY_PASSWORD: ${{ secrets.SHUNT_KEY_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.version }}
+          REPOSITORY: ${{ github.repository }}
+        run: ./gradlew --stacktrace assembleRelease "-Pshunt.versionName=$VERSION" "-Pshunt.githubRepo=$REPOSITORY"
+
+      - name: Collect and rename APKs
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          out=app/build/outputs/apk/release
+          ls -la "$out"
+          if compgen -G "$out/*-unsigned.apk" > /dev/null; then
+            echo "::error::Gradle produced unsigned APKs: the release signingConfig does not read SHUNT_KEYSTORE_PATH and friends."
+            exit 1
+          fi
+          mkdir -p dist
+          for abi in arm64-v8a armeabi-v7a x86_64 universal; do
+            src="$out/app-$abi-release.apk"
+            if [ ! -f "$src" ]; then
+              echo "::error::Expected $src (ABI splits with a universal APK)."
+              exit 1
+            fi
+            cp "$src" "dist/shunt-v$VERSION-$abi.apk"
+          done
+
+      - name: Verify signatures
+        id: signature
+        env:
+          EXPECTED_CERT_SHA256: ${{ vars.SHUNT_RELEASE_CERT_SHA256 }}
+        run: |
+          apksigner="$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner"
+          declare -A digests=()
+          for apk in dist/*.apk; do
+            certs="$("$apksigner" verify --print-certs "$apk")"
+            if grep -q 'CN=Android Debug' <<< "$certs"; then
+              echo "::error::$apk is signed with a debug certificate."
+              exit 1
+            fi
+            digest="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$certs")"
+            if [ -z "$digest" ]; then
+              echo "::error::$apk has no signer."
+              exit 1
+            fi
+            digests["$digest"]=1
+          done
+          if (( ${#digests[@]} != 1 )); then
+            echo "::error::APKs are signed with different certificates: ${!digests[*]}"
+            exit 1
+          fi
+          digest="${!digests[*]}"
+          if [ -n "$EXPECTED_CERT_SHA256" ]; then
+            expected="$(tr -d ': ' <<< "$EXPECTED_CERT_SHA256" | tr 'A-F' 'a-f')"
+            if [ "$digest" != "$expected" ]; then
+              echo "::error::Signing certificate $digest differs from vars.SHUNT_RELEASE_CERT_SHA256; installed apps would refuse the update."
+              exit 1
+            fi
+          fi
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
+          echo "sha256_colon=$(sed 's/../&:/g; s/:$//' <<< "${digest^^}")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Package the Bridge extension
+        working-directory: bridge-extension
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          npm test
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            manifest.version = process.env.VERSION;
+            fs.writeFileSync("manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+          '
+          npx --yes "web-ext@$WEB_EXT_VERSION" lint
+          npx --yes "web-ext@$WEB_EXT_VERSION" build --overwrite-dest \
+            --artifacts-dir "$RUNNER_TEMP/web-ext" --filename "shunt-bridge-v$VERSION.zip"
+          cp "$RUNNER_TEMP/web-ext/shunt-bridge-v$VERSION.zip" "$GITHUB_WORKSPACE/dist/"
+
+      - name: Checksums
+        working-directory: dist
+        run: |
+          sha256sum -- *.apk *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: dist/*
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            ### Downloads
+            Pick the APK for your device's ABI (`arm64-v8a` for almost every current phone), or `universal` if unsure.
+            `shunt-bridge-v${{ steps.version.outputs.version }}.zip` is the unsigned browser extension (see docs/BRIDGE.md).
+
+            ### Verify
+            - Checksums: `sha256sum -c SHA256SUMS.txt`
+            - APK signing certificate SHA-256: `${{ steps.signature.outputs.sha256_colon }}`
+              (`apksigner verify --print-certs <apk>`, or AppVerifier on the device)

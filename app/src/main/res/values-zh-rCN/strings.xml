@@ -1,0 +1,6 @@
+<resources>
+    <string name="nav_transfers">传输中</string>
+    <string name="nav_completed">已完成</string>
+    <string name="nav_sniffer">嗅探</string>
+    <string name="nav_settings">设置</string>
+</resources>

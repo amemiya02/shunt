@@ -1,0 +1,29 @@
+{
+  "name": "shunt-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WebExtension that hands browser downloads to the Shunt Android app via shunt://add deep links.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "lint": "npx --yes web-ext@10.10.0 lint",
+    "build": "npx --yes web-ext@10.10.0 build --overwrite-dest",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "package.json",
+      "README.md",
+      "COMPAT.md",
+      "test",
+      "scripts"
+    ],
+    "build": {
+      "filename": "shunt-bridge-{version}.zip"
+    }
+  }
+}

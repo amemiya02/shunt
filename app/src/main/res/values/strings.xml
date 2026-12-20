@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name" translatable="false">Shunt</string>
+    <string name="nav_transfers">Transfers</string>
+    <string name="nav_completed">Completed</string>
+    <string name="nav_sniffer">Sniffer</string>
+    <string name="nav_settings">Settings</string>
+</resources>

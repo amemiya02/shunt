@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_channel_transfers">Transfers</string>
+    <string name="system_channel_transfers_desc">Downloads in progress and their speed</string>
+    <string name="system_channel_completed">Completed downloads</string>
+    <string name="system_channel_completed_desc">A notice when a download finishes</string>
+    <string name="system_channel_updates">App updates</string>
+    <string name="system_channel_updates_desc">New versions of Shunt ready to install</string>
+
+    <plurals name="system_notif_downloading">
+        <item quantity="one">Downloading %d file</item>
+        <item quantity="other">Downloading %d files</item>
+    </plurals>
+    <string name="system_notif_downloading_one">Downloading %s</string>
+    <plurals name="system_notif_queued">
+        <item quantity="one">%d queued</item>
+        <item quantity="other">%d queued</item>
+    </plurals>
+    <string name="system_notif_waiting_network">Waiting for network</string>
+    <plurals name="system_notif_waiting_count">
+        <item quantity="one">%d waiting for network</item>
+        <item quantity="other">%d waiting for network</item>
+    </plurals>
+    <plurals name="system_notif_seeding">
+        <item quantity="one">Seeding %d torrent</item>
+        <item quantity="other">Seeding %d torrents</item>
+    </plurals>
+    <plurals name="system_notif_streaming">
+        <item quantity="one">Streaming %d torrent to a player</item>
+        <item quantity="other">Streaming %d torrents to a player</item>
+    </plurals>
+    <string name="system_notif_processing_one">Finishing %s</string>
+    <plurals name="system_notif_processing">
+        <item quantity="one">Finishing %d download</item>
+        <item quantity="other">Finishing %d downloads</item>
+    </plurals>
+    <string name="system_notif_queue_title">Downloads queued</string>
+    <string name="system_notif_down">↓ %s</string>
+    <string name="system_notif_up">↑ %s</string>
+    <string name="system_notif_percent">%d%%</string>
+    <string name="system_action_pause_all">Pause all</string>
+    <string name="system_action_resume_all">Resume all</string>
+    <string name="system_notif_completed_title">Download complete</string>
+    <string name="system_notif_completed_text">%1$s · %2$s</string>
+
+    <string name="system_update_ready_title">Update ready</string>
+    <string name="system_update_ready_text">Tap to install Shunt %s</string>
+
+    <string name="system_msg_link_expired">The link expired (HTTP %d). Refresh it to continue.</string>
+    <string name="system_msg_disk_full">Not enough free space: %1$s needed, %2$s available.</string>
+    <string name="system_msg_checksum_mismatch">Checksum mismatch: expected %1$s, got %2$s.</string>
+    <string name="system_msg_invalid_checksum">Not a valid SHA-256 or MD5 checksum: %s</string>
+    <string name="system_msg_unsupported_link">No engine can download this link: %s</string>
+    <string name="system_msg_no_engine">No engine is available for %s downloads.</string>
+    <string name="system_msg_task_not_found">This download no longer exists.</string>
+    <string name="system_msg_remux_fallback">Saved without remuxing (%s); the file plays as it is.</string>
+    <string name="system_msg_remux_fallback_audio">Saved without remuxing (%s); the audio is a separate file next to the video.</string>
+    <string name="system_msg_kept_private">Could not move the file to Downloads (%s); it stays in app storage.</string>
+    <string name="system_msg_no_public_folder">Kept in app storage. Allow storage access to save into Downloads.</string>
+    <string name="system_msg_update_package_mismatch">The downloaded update is not a Shunt package.</string>
+    <string name="system_msg_update_signature_mismatch">The downloaded update is signed by a different key than this app.</string>
+    <string name="system_msg_update_unreadable">The downloaded update could not be read.</string>
+    <string name="system_msg_update_incomplete">The update download was incomplete.</string>
+    <string name="system_msg_update_failed">Update failed: %s</string>
+</resources>

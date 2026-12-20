@@ -1,0 +1,1 @@
+Multi-connection downloads, HLS/DASH streams and torrents, with resume

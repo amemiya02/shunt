@@ -1,0 +1,216 @@
+{
+  "extName": {
+    "message": "Shunt Bridge",
+    "description": "Extension name."
+  },
+  "extDescription": {
+    "message": "Send downloads from the browser to the Shunt download manager on your Android device.",
+    "description": "Extension description shown in the add-ons manager and store."
+  },
+  "actionTitle": {
+    "message": "Shunt Bridge",
+    "description": "Toolbar button / menu item label."
+  },
+  "badgeOff": {
+    "message": "off",
+    "description": "Short badge on the toolbar button when automatic catching is switched off. Keep to 3-4 characters."
+  },
+  "menuSendToShunt": {
+    "message": "Download with Shunt",
+    "description": "Context menu item on links, media and selections."
+  },
+  "accessNeeded": {
+    "message": "Bridge needs access to all websites to notice downloads and read the cookies they need.",
+    "description": "Banner when the host permission has not been granted."
+  },
+  "accessGrant": {
+    "message": "Allow access",
+    "description": "Button that asks the browser for the host permission."
+  },
+  "accessDenied": {
+    "message": "The browser did not grant access.",
+    "description": "Shown when the permission request failed."
+  },
+  "catchUnavailable": {
+    "message": "This browser does not let extensions stop downloads. Use the Send buttons below or the link menu instead.",
+    "description": "Banner when neither blocking webRequest nor the downloads API is available."
+  },
+  "enabledTitle": {
+    "message": "Catch downloads",
+    "description": "Master switch title."
+  },
+  "enabledSub": {
+    "message": "Hand downloads over to Shunt automatically",
+    "description": "Master switch subtitle."
+  },
+  "sendHeading": {
+    "message": "Send to Shunt",
+    "description": "Section heading for manual hand-over."
+  },
+  "sendTab": {
+    "message": "Send this tab's address",
+    "description": "Button that hands the current tab URL to Shunt."
+  },
+  "pastePlaceholder": {
+    "message": "Paste a link or magnet",
+    "description": "Placeholder of the paste field."
+  },
+  "pasteSend": {
+    "message": "Send",
+    "description": "Button next to the paste field."
+  },
+  "siteTitle": {
+    "message": "Catch downloads on $HOST$",
+    "description": "Per-site switch title.",
+    "placeholders": {
+      "host": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteSub": {
+    "message": "Turn off to leave this site's downloads to the browser",
+    "description": "Per-site switch subtitle."
+  },
+  "rulesHeading": {
+    "message": "Rules",
+    "description": "Section heading for interception rules."
+  },
+  "thresholdLabel": {
+    "message": "Minimum size",
+    "description": "Label of the size threshold field."
+  },
+  "unitMb": {
+    "message": "MB",
+    "description": "Megabyte unit after the size field."
+  },
+  "thresholdHint": {
+    "message": "Smaller files stay with the browser. Files of unknown size are always sent. 0 sends everything.",
+    "description": "Help under the size threshold field."
+  },
+  "extensionsLabel": {
+    "message": "Also catch these file types",
+    "description": "Label of the file extension list."
+  },
+  "extensionsHint": {
+    "message": "Files the browser could open itself (videos, music) are sent when their name ends with one of these. Separate with commas.",
+    "description": "Help under the file extension list."
+  },
+  "extensionsReset": {
+    "message": "Restore default types",
+    "description": "Button that restores the default extension list."
+  },
+  "cookiesTitle": {
+    "message": "Include cookies",
+    "description": "Cookie switch title."
+  },
+  "cookiesPrivacy": {
+    "message": "The site's cookies go only to Shunt on this device, so downloads that need you to be signed in keep working.",
+    "description": "One-line privacy note under the cookie switch."
+  },
+  "excludedHeading": {
+    "message": "Excluded sites",
+    "description": "Section heading for the exclusion list."
+  },
+  "excludedEmpty": {
+    "message": "No excluded sites.",
+    "description": "Shown when the exclusion list is empty."
+  },
+  "excludePlaceholder": {
+    "message": "example.com",
+    "description": "Placeholder of the add-exclusion field."
+  },
+  "excludeAdd": {
+    "message": "Add",
+    "description": "Button that adds an excluded site."
+  },
+  "excludeRemove": {
+    "message": "Remove $SITE$",
+    "description": "Accessible label of the remove button on an excluded site.",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "excludeInvalid": {
+    "message": "That is not a valid site name.",
+    "description": "Shown when the typed exclusion cannot be parsed."
+  },
+  "saved": {
+    "message": "Saved",
+    "description": "Short confirmation after a setting changed."
+  },
+  "errorUnsupported": {
+    "message": "Shunt can only download http(s) and magnet links. This item has no such address (for example a blob: or data: URL).",
+    "description": "Error when the link is not http/https/magnet."
+  },
+  "errorSendFailed": {
+    "message": "Could not hand the link over. Try again.",
+    "description": "Generic hand-over error in the popup."
+  },
+  "errorNoLinkInText": {
+    "message": "No http(s) or magnet link found in what you pasted.",
+    "description": "Error when the paste field contains no usable link."
+  },
+  "errorNoLink": {
+    "message": "The selected text does not contain an http(s) or magnet link.",
+    "description": "Error when the context menu was used on a selection without a link."
+  },
+  "errorTooLong": {
+    "message": "This link is too long to pass to Shunt, even without cookies.",
+    "description": "Error when the deep link exceeds the length limit."
+  },
+  "handoffTitle": {
+    "message": "Sending to Shunt",
+    "description": "Title of the hand-over tab."
+  },
+  "handoffOpening": {
+    "message": "Opening Shunt…",
+    "description": "Heading while the deep link is being opened."
+  },
+  "handoffOpen": {
+    "message": "Open in Shunt",
+    "description": "Button that opens the deep link."
+  },
+  "handoffKeep": {
+    "message": "Keep this tab",
+    "description": "Cancels the automatic closing of the hand-over tab."
+  },
+  "handoffInBrowser": {
+    "message": "Download in the browser instead",
+    "description": "Fallback button that lets the browser download the file."
+  },
+  "handoffClose": {
+    "message": "Close",
+    "description": "Closes the hand-over tab."
+  },
+  "handoffHelp": {
+    "message": "Nothing happened? Make sure Shunt is installed, and allow the browser to open links in apps when it asks.",
+    "description": "Help text on the hand-over tab."
+  },
+  "handoffCookiesDropped": {
+    "message": "Cookies were left out to keep the link short enough. If the download needs you to be signed in, it may fail.",
+    "description": "Notice when cookies were dropped because the deep link was too long."
+  },
+  "handoffSent": {
+    "message": "Sent to Shunt",
+    "description": "Heading after the user came back from Shunt."
+  },
+  "handoffClosing": {
+    "message": "This tab closes in a moment.",
+    "description": "Shown just before the hand-over tab closes itself."
+  },
+  "handoffExpired": {
+    "message": "Nothing to send",
+    "description": "Heading when the hand-over data is gone (expired or browser restarted)."
+  },
+  "handoffExpiredHint": {
+    "message": "This hand-over has expired. Start it again from the page.",
+    "description": "Explanation for an expired hand-over."
+  },
+  "handoffFailed": {
+    "message": "Could not send to Shunt",
+    "description": "Heading when the hand-over cannot be done."
+  },
+  "handoffInBrowserStarted": {
+    "message": "Downloading in the browser",
+    "description": "Heading after the user chose the browser fallback."
+  }
+}

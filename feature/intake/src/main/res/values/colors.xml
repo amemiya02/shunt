@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher shortcut only; in-app UI takes every colour from MaterialTheme. -->
+    <color name="intake_shortcut_background">#FFC5E7FF</color>
+    <color name="intake_shortcut_foreground">#FF00658C</color>
+</resources>

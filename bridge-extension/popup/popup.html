@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="extName">Shunt Bridge</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <img src="../icons/icon-48.png" alt="" width="32" height="32">
+      <h1 data-i18n="extName"></h1>
+    </header>
+
+    <section id="access" class="banner" hidden>
+      <p data-i18n="accessNeeded"></p>
+      <button id="grant" class="btn filled" type="button" data-i18n="accessGrant"></button>
+    </section>
+
+    <section id="manualOnly" class="banner info" hidden>
+      <p data-i18n="catchUnavailable"></p>
+    </section>
+
+    <label class="row">
+      <span class="row-text">
+        <span class="row-title" data-i18n="enabledTitle"></span>
+        <span class="hint" data-i18n="enabledSub"></span>
+      </span>
+      <input id="enabled" type="checkbox" role="switch">
+    </label>
+
+    <section class="card">
+      <h2 data-i18n="sendHeading"></h2>
+      <button id="sendTab" class="btn filled wide" type="button" data-i18n="sendTab"></button>
+      <form id="pasteForm" class="inline-form">
+        <input id="pasteInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+               data-i18n-attr="placeholder:pastePlaceholder;aria-label:pastePlaceholder">
+        <button class="btn tonal" type="submit" data-i18n="pasteSend"></button>
+      </form>
+      <p id="sendError" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="siteCard" class="card" hidden>
+      <label class="row flat">
+        <span class="row-text">
+          <span id="siteTitle" class="row-title"></span>
+          <span class="hint" data-i18n="siteSub"></span>
+        </span>
+        <input id="siteEnabled" type="checkbox" role="switch">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="rulesHeading"></h2>
+      <label class="field">
+        <span class="field-label" data-i18n="thresholdLabel"></span>
+        <span class="unit">
+          <input id="threshold" type="number" min="0" step="any" inputmode="decimal">
+          <span data-i18n="unitMb"></span>
+        </span>
+        <span class="hint" data-i18n="thresholdHint"></span>
+      </label>
+      <label class="field">
+        <span class="field-label" data-i18n="extensionsLabel"></span>
+        <textarea id="extensions" rows="3" spellcheck="false" autocapitalize="none"></textarea>
+        <span class="hint" data-i18n="extensionsHint"></span>
+      </label>
+      <button id="resetExtensions" class="btn text start" type="button" data-i18n="extensionsReset"></button>
+      <label class="row flat">
+        <span class="row-text">
+          <span class="row-title" data-i18n="cookiesTitle"></span>
+          <span class="hint" data-i18n="cookiesPrivacy"></span>
+        </span>
+        <input id="includeCookies" type="checkbox" role="switch">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="excludedHeading"></h2>
+      <ul id="excludedList" class="sites"></ul>
+      <p id="excludedEmpty" class="hint" data-i18n="excludedEmpty"></p>
+      <form id="excludeForm" class="inline-form">
+        <input id="excludeInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+               data-i18n-attr="placeholder:excludePlaceholder;aria-label:excludePlaceholder">
+        <button class="btn tonal" type="submit" data-i18n="excludeAdd"></button>
+      </form>
+    </section>
+
+    <p id="status" class="hint status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

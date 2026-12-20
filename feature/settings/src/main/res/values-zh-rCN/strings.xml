@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">设置</string>
+
+    <string name="settings_section_storage">存储</string>
+    <string name="settings_section_transfers">传输</string>
+    <string name="settings_section_network">网络</string>
+    <string name="settings_section_torrent">BitTorrent</string>
+    <string name="settings_section_appearance">外观</string>
+    <string name="settings_section_background">后台运行</string>
+    <string name="settings_section_browser">浏览器集成</string>
+    <string name="settings_section_about">关于</string>
+
+    <string name="settings_action_save">保存</string>
+    <string name="settings_action_cancel">取消</string>
+    <string name="settings_action_close">关闭</string>
+    <string name="settings_action_grant">授予</string>
+    <string name="settings_action_allow">允许</string>
+    <string name="settings_action_manage">管理</string>
+    <string name="settings_action_add">添加</string>
+    <string name="settings_action_retry">重试</string>
+    <string name="settings_status_granted">已授予</string>
+    <string name="settings_status_not_granted">未授予</string>
+    <string name="settings_status_ok">已就绪</string>
+    <string name="settings_value_default">默认</string>
+    <string name="settings_opens_browser">在浏览器中打开</string>
+
+    <string name="settings_all_files">所有文件访问权限</string>
+    <string name="settings_storage_permission">存储权限</string>
+    <string name="settings_storage_mode_shared">文件直接保存到 Download/Shunt 等共享文件夹，其他应用可以打开，卸载 Shunt 后文件仍会保留。</string>
+    <string name="settings_storage_mode_app">没有此权限时，下载过程中的文件放在 Shunt 的应用文件夹（Android/data/app.shunt），完成后再移入公共目录 Download/Shunt。大文件完成时会多一次复制，需要短暂占用双倍空间。</string>
+    <string name="settings_root">下载文件夹</string>
+    <string name="settings_root_default_shared">默认：Download/Shunt</string>
+    <string name="settings_root_default_app">默认：完成后移入 Download/Shunt</string>
+    <string name="settings_root_title">下载文件夹</string>
+    <string name="settings_root_field">文件夹路径</string>
+    <string name="settings_root_browse">浏览…</string>
+    <string name="settings_root_choice_default">默认</string>
+    <string name="settings_root_choice_app">应用文件夹</string>
+    <string name="settings_root_default_hint">留空即使用默认位置：有所有文件访问权限时直接写入 Download/Shunt，否则先写应用文件夹、完成后移入 Download/Shunt</string>
+    <string name="settings_root_custom_hint">新下载会保存到这里，已有下载不会移动</string>
+    <string name="settings_root_picker_unsupported">该位置没有对应的文件路径，请选择内部存储或 SD 卡上的文件夹。</string>
+    <string name="settings_path_empty">请输入文件夹</string>
+    <string name="settings_path_not_absolute">请使用以 / 开头的完整路径</string>
+    <string name="settings_path_invalid">路径中包含文件夹名不允许的字符</string>
+    <string name="settings_path_system">这是系统文件夹</string>
+    <string name="settings_categorize">按类型分文件夹</string>
+    <string name="settings_categorize_summary">视频、音频、压缩包、应用、文档、图片、种子和其他</string>
+
+    <string name="settings_max_tasks">同时下载数</string>
+    <string name="settings_max_tasks_summary">其余任务排队等待</string>
+    <plurals name="settings_tasks_value">
+        <item quantity="other">同时 %d 个下载</item>
+    </plurals>
+    <string name="settings_connections">每个下载的连接数</string>
+    <string name="settings_connections_summary">新下载的默认值；单线程服务器始终只用一个连接</string>
+    <plurals name="settings_connections_value">
+        <item quantity="other">%d 个连接</item>
+    </plurals>
+    <string name="settings_download_limit">下载限速</string>
+    <string name="settings_upload_limit">上传限速</string>
+    <string name="settings_upload_limit_summary">仅限种子</string>
+    <string name="settings_speed_unlimited">不限速</string>
+    <string name="settings_speed_custom">自定义</string>
+    <string name="settings_speed_custom_field">限速</string>
+    <string name="settings_speed_custom_hint">以 KB/s 为单位的整数</string>
+
+    <string name="settings_wifi_only">默认仅限 Wi-Fi</string>
+    <string name="settings_wifi_only_summary">新下载会等待不计流量的网络，可在每个下载中单独更改</string>
+    <string name="settings_pause_metered">计费网络时暂停</string>
+    <string name="settings_pause_metered_summary">连接变为计费网络（例如热点）时立即暂停全部下载</string>
+    <string name="settings_user_agent">User-Agent</string>
+    <string name="settings_user_agent_field">User-Agent 请求头</string>
+    <string name="settings_user_agent_hint">留空则使用 Shunt 默认值。从浏览器捕获的链接会沿用该浏览器自己的值。</string>
+    <string name="settings_user_agent_device">本机浏览器</string>
+    <string name="settings_user_agent_control">不能包含换行或控制字符</string>
+    <plurals name="settings_user_agent_too_long">
+        <item quantity="other">请控制在 %d 个字符以内</item>
+    </plurals>
+    <string name="settings_proxy">代理</string>
+    <string name="settings_proxy_direct">直接连接</string>
+    <string name="settings_proxy_field">代理地址</string>
+    <string name="settings_proxy_hint">scheme://[用户名:密码@]主机:端口，支持 HTTP、HTTPS 或 SOCKS。留空为直连。</string>
+    <string name="settings_proxy_missing_scheme">请以 socks5:// 或 http:// 等协议开头</string>
+    <string name="settings_proxy_unsupported_scheme">支持的协议：%s</string>
+    <string name="settings_proxy_missing_host">请填写主机名或 IP 地址</string>
+    <string name="settings_proxy_invalid_host">主机名或 IP 地址无效</string>
+    <string name="settings_proxy_missing_port">请填写端口，例如 :1080</string>
+    <string name="settings_proxy_invalid_port">端口必须是 1 到 65535 之间的数字</string>
+    <string name="settings_proxy_path">代理地址不能包含路径、查询参数或片段</string>
+
+    <string name="settings_seed">下载完成后做种</string>
+    <string name="settings_seed_summary">持续分享已完成的种子，直到手动暂停</string>
+    <string name="settings_torrent_connections">节点连接数</string>
+    <string name="settings_torrent_connections_summary">所有种子共用的上限</string>
+    <plurals name="settings_peers_value">
+        <item quantity="other">%d 个节点连接</item>
+    </plurals>
+    <string name="settings_dht">DHT</string>
+    <string name="settings_dht_summary">无需 Tracker 即可发现节点，大多数磁力链接都需要它。</string>
+
+    <string name="settings_theme">主题</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_dynamic_color">动态取色</string>
+    <string name="settings_dynamic_color_summary">从壁纸提取配色</string>
+    <string name="settings_amoled">纯黑</string>
+    <string name="settings_amoled_summary">深色主题使用纯黑背景，适合 OLED 屏幕</string>
+
+    <string name="settings_notifications">通知</string>
+    <string name="settings_notifications_on">已开启：显示进度和下载完成</string>
+    <string name="settings_notifications_off">已关闭：看不到进度，Android 也可能更早中止下载</string>
+    <string name="settings_battery">电池优化</string>
+    <string name="settings_battery_unrestricted">不受限制：下载可在后台持续进行</string>
+    <string name="settings_battery_optimised">已优化：Android 可能在后台暂停长时间下载</string>
+    <string name="settings_keepalive_app_info">应用信息</string>
+    <string name="settings_keepalive_more">在 dontkillmyapp.com 了解更多</string>
+    <string name="settings_keepalive_xiaomi">在小米、Redmi、POCO 上保持下载</string>
+    <string name="settings_keepalive_oppo">在 OPPO、realme、一加上保持下载</string>
+    <string name="settings_keepalive_vivo">在 vivo、iQOO 上保持下载</string>
+    <string name="settings_keepalive_huawei">在华为、荣耀上保持下载</string>
+    <string name="settings_keepalive_samsung">在三星上保持下载</string>
+    <string name="settings_keepalive_other">在后台保持下载</string>
+    <string-array name="settings_keepalive_xiaomi_steps">
+        <item>设置 › 应用设置 › 应用管理 › Shunt：开启“自启动”。</item>
+        <item>在同一页面打开“省电策略”（或“电量”），选择“无限制”。</item>
+        <item>打开最近任务，长按 Shunt 并点按锁定，清理后台时它会继续运行。</item>
+    </string-array>
+    <string-array name="settings_keepalive_oppo_steps">
+        <item>设置 › 应用 › 应用管理 › Shunt › 耗电管理：允许后台行为和自启动。</item>
+        <item>如果“设置 › 电池 › 更多设置”中有“优化电池使用”，请将 Shunt 设为“不优化”。</item>
+        <item>在最近任务中锁定 Shunt（下拉其卡片或使用菜单），避免被清理。</item>
+    </string-array>
+    <string-array name="settings_keepalive_vivo_steps">
+        <item>设置 › 电池 › 后台耗电管理 › Shunt：允许。</item>
+        <item>在自启动列表中允许 Shunt（设置 › 应用，或 i 管家 › 应用管理）。</item>
+        <item>在最近任务中锁定 Shunt，避免被清理。</item>
+    </string-array>
+    <string-array name="settings_keepalive_huawei_steps">
+        <item>设置 › 电池 › 启动管理 › Shunt：切换为“手动管理”。</item>
+        <item>在弹出的对话框中保持“允许自启动”“允许关联启动”“允许后台活动”开启。</item>
+        <item>在最近任务中锁定 Shunt，避免被清理。</item>
+    </string-array>
+    <string-array name="settings_keepalive_samsung_steps">
+        <item>设置 › 应用程序 › Shunt › 电池：选择“不受限制”。</item>
+        <item>设置 › 电池 › 后台使用限制：确认 Shunt 不在“休眠应用”或“深度休眠应用”中。</item>
+    </string-array>
+    <string-array name="settings_keepalive_other_steps">
+        <item>使用上方一行允许 Shunt 忽略电池优化。</item>
+        <item>如果熄屏后下载仍会中断，可能是手机厂商另有限制，可在 dontkillmyapp.com 查看具体步骤。</item>
+    </string-array>
+
+    <string name="settings_browser_howto_title">从浏览器发送下载</string>
+    <string-array name="settings_browser_howto">
+        <item>把链接分享给 Shunt，或选中文本后选择“用 Shunt 下载”。</item>
+        <item>支持外部下载器的浏览器在开始下载时会把 Shunt 列为可选项。</item>
+        <item>Chrome 不会把下载交给其他应用：请使用分享，或复制链接后点按“Shunt 捕获”磁贴。</item>
+    </string-array>
+    <string name="settings_bridge">Shunt Bridge 扩展</string>
+    <string name="settings_bridge_summary">适用于支持扩展的浏览器：把下载连同 Cookie 和来源页一起交给 Shunt</string>
+    <string name="settings_tile">快捷设置磁贴</string>
+    <string name="settings_tile_name">Shunt 捕获</string>
+    <string name="settings_tile_summary">在任意位置复制链接，然后在快捷设置中点按“Shunt 捕获”</string>
+    <string name="settings_tile_added">已添加到快捷设置</string>
+    <string name="settings_sniffer">在网页中查找下载</string>
+    <string name="settings_sniffer_summary">在 Shunt 的浏览器中打开网页，从其加载的媒体和文件中挑选</string>
+
+    <string name="settings_version">版本</string>
+    <string name="settings_auto_update">自动检查更新</string>
+    <string name="settings_auto_update_summary">不定期在 GitHub 上查找新版本</string>
+    <string name="settings_update_check">检查更新</string>
+    <string name="settings_update_check_summary">在 GitHub 上查找新版本</string>
+    <string name="settings_update_checking">正在检查更新…</string>
+    <string name="settings_update_latest">已是最新版本</string>
+    <string name="settings_update_check_failed">无法检查更新</string>
+    <string name="settings_update_install_failed">无法安装更新</string>
+    <string name="settings_update_available">新版本 %s 可用</string>
+    <string name="settings_update_more">显示全部说明</string>
+    <string name="settings_update_less">收起</string>
+    <string name="settings_update_page">发布页面</string>
+    <string name="settings_update_install">下载并安装</string>
+    <string name="settings_update_downloading">正在下载 %s</string>
+    <string name="settings_update_verify_note">打开 Android 安装程序前，会先核对签名与本应用一致。</string>
+    <string name="settings_update_installer">版本 %s 已可安装</string>
+    <string name="settings_update_installer_summary">请在 Android 安装程序中确认。点按可再次打开。</string>
+    <string name="settings_licenses">开源许可</string>
+    <string name="settings_licenses_summary">Shunt 是基于 GPL-3.0 的自由软件</string>
+    <string name="settings_licenses_title">开源许可</string>
+    <string name="settings_licenses_body">Shunt 以 GNU GPL v3 授权，并基于以下项目构建：</string>
+    <string name="settings_licenses_full">源代码与声明</string>
+    <string name="settings_source">源代码</string>
+</resources>

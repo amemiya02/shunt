@@ -1,0 +1,4 @@
+[bindings.kotlin]
+package_name = "app.shunt.engine.http.ffi"
+cdylib_name = "shunt_http"
+android = true

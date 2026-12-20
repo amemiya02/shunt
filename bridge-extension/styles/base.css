@@ -1,0 +1,198 @@
+/* Shunt brand: electric cyan on graphite. Mirrors the app's fallback Material 3 scheme. */
+:root {
+  color-scheme: light dark;
+  --primary: #00658c;
+  --on-primary: #ffffff;
+  --primary-container: #c5e7ff;
+  --on-primary-container: #001e2d;
+  --surface: #f7f9fc;
+  --surface-container: #ebeef1;
+  --surface-container-high: #e5e8ec;
+  --on-surface: #181c1f;
+  --on-surface-variant: #41484d;
+  --outline: #71787e;
+  --outline-variant: #c1c7ce;
+  --warning: #b25e00;
+  --warning-container: #ffdcbe;
+  --on-warning-container: #2d1600;
+  --error: #ba1a1a;
+  --radius: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #7fd0ff;
+    --on-primary: #00344a;
+    --primary-container: #004c6a;
+    --on-primary-container: #c5e7ff;
+    --surface: #101417;
+    --surface-container: #1c2023;
+    --surface-container-high: #272a2e;
+    --on-surface: #e0e3e6;
+    --on-surface-variant: #c1c7ce;
+    --outline: #8b9298;
+    --outline-variant: #41484d;
+    --warning: #ffb870;
+    --warning-container: #5c3200;
+    --on-warning-container: #ffdcbe;
+    --error: #ffb4ab;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 15px/1.45 var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+h2 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 24px;
+  border: 0;
+  font: 600 0.9375rem/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn.filled {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn.tonal {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.btn.outlined {
+  background: transparent;
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+.btn.text {
+  background: transparent;
+  color: var(--primary);
+  padding: 0 12px;
+}
+
+.btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+
+.banner.info {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.hint {
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+input[type="checkbox"][role="switch"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  background: var(--surface-container-high);
+  box-shadow: inset 0 0 0 2px var(--outline);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+input[type="checkbox"][role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--outline);
+  transition: transform 120ms ease, width 120ms ease, height 120ms ease, top 120ms ease, left 120ms ease;
+}
+
+input[type="checkbox"][role="switch"]:checked {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+input[type="checkbox"][role="switch"]:checked::after {
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  background: var(--on-primary);
+  transform: translateX(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"][role="switch"],
+  input[type="checkbox"][role="switch"]::after {
+    transition: none;
+  }
+}

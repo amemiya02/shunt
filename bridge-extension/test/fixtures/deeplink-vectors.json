@@ -1,0 +1,42 @@
+[
+  {
+    "name": "all fields",
+    "payload": {
+      "url": "https://cdn.example.com/files/app-release.apk?token=abc123&exp=1766200000",
+      "headers": {
+        "Cookie": "session=s%3Aq1w2e3; theme=dark",
+        "Referer": "https://example.com/downloads",
+        "User-Agent": "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0"
+      },
+      "page": "https://example.com/downloads",
+      "filename": "app-release.apk"
+    },
+    "link": "shunt://add?d=eyJ1cmwiOiJodHRwczovL2Nkbi5leGFtcGxlLmNvbS9maWxlcy9hcHAtcmVsZWFzZS5hcGs_dG9rZW49YWJjMTIzJmV4cD0xNzY2MjAwMDAwIiwiaGVhZGVycyI6eyJDb29raWUiOiJzZXNzaW9uPXMlM0FxMXcyZTM7IHRoZW1lPWRhcmsiLCJSZWZlcmVyIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9kb3dubG9hZHMiLCJVc2VyLUFnZW50IjoiTW96aWxsYS81LjAgKEFuZHJvaWQgMTU7IE1vYmlsZTsgcnY6MTQ2LjApIEdlY2tvLzE0Ni4wIEZpcmVmb3gvMTQ2LjAifSwicGFnZSI6Imh0dHBzOi8vZXhhbXBsZS5jb20vZG93bmxvYWRzIiwiZmlsZW5hbWUiOiJhcHAtcmVsZWFzZS5hcGsifQ"
+  },
+  {
+    "name": "unicode filename",
+    "payload": {
+      "url": "https://例子.测试/资料/报告%20final.pdf",
+      "headers": {
+        "Referer": "https://例子.测试/"
+      },
+      "filename": "年度报告 2026 📄.pdf"
+    },
+    "link": "shunt://add?d=eyJ1cmwiOiJodHRwczovL-S-i-WtkC7mtYvor5Uv6LWE5paZL-aKpeWRiiUyMGZpbmFsLnBkZiIsImhlYWRlcnMiOnsiUmVmZXJlciI6Imh0dHBzOi8v5L6L5a2QLua1i-ivlS8ifSwiZmlsZW5hbWUiOiLlubTluqbmiqXlkYogMjAyNiDwn5OELnBkZiJ9"
+  },
+  {
+    "name": "magnet only",
+    "payload": {
+      "url": "magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a&dn=Example+Linux+ISO"
+    },
+    "link": "shunt://add?d=eyJ1cmwiOiJtYWduZXQ6P3h0PXVybjpidGloOmMxMmZlMWMwNmJiYTI1NGE5ZGM5ZjUxOWIzMzVhYTdjMTM2N2E4OGEmZG49RXhhbXBsZStMaW51eCtJU08ifQ"
+  },
+  {
+    "name": "url-safe alphabet",
+    "payload": {
+      "url": "https://example.org/?q=>>>???~~~",
+      "filename": "?>?>.bin"
+    },
+    "link": "shunt://add?d=eyJ1cmwiOiJodHRwczovL2V4YW1wbGUub3JnLz9xPT4-Pj8_P35-fiIsImZpbGVuYW1lIjoiPz4_Pi5iaW4ifQ"
+  }
+]

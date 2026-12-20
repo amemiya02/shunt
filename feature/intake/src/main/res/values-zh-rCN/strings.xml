@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intake_activity_label">用 Shunt 下载</string>
+    <string name="intake_process_text_label">用 Shunt 下载</string>
+    <string name="intake_tile_label">Shunt 捕获</string>
+    <string name="intake_tile_subtitle">剪贴板中的链接</string>
+    <string name="intake_shortcut_short">捕获链接</string>
+    <string name="intake_shortcut_long">下载剪贴板中的链接</string>
+    <string name="intake_nothing_to_download">分享的内容里没有 Shunt 能下载的链接</string>
+    <string name="intake_clipboard_empty">剪贴板中没有链接</string>
+    <plurals name="intake_added_toast">
+        <item quantity="other">已向 Shunt 添加 %d 个下载</item>
+    </plurals>
+
+    <string name="intake_entry_title">新建下载</string>
+    <string name="intake_entry_subtitle">粘贴一个或多个链接，每行一个即可批量添加。</string>
+    <string name="intake_entry_field">链接</string>
+    <string name="intake_entry_placeholder">https://… 或 magnet:?…</string>
+    <string name="intake_entry_hint">支持 http、https 和磁力链接</string>
+    <plurals name="intake_entry_found">
+        <item quantity="other">找到 %d 个链接</item>
+    </plurals>
+
+    <string name="intake_probing">正在探测服务器…</string>
+    <string name="intake_probing_magnet">正在获取种子元数据…</string>
+    <string name="intake_magnet_wait">正在向节点请求文件列表，最长可能需要 90 秒。</string>
+    <string name="intake_magnet_slow">仍在等待：目前拥有该种子的节点似乎很少。</string>
+
+    <string name="intake_badge_resume_ready">可续传</string>
+    <string name="intake_badge_resume_ready_summary">多连接分段下载，中断后从断点继续。</string>
+    <string name="intake_badge_single_stream">单线程</string>
+    <string name="intake_badge_single_stream_summary">服务器不支持范围请求：只能单连接，中断后需从头开始。</string>
+    <string name="intake_kind_torrent">种子</string>
+    <string name="intake_kind_video">视频</string>
+    <string name="intake_kind_audio">音频</string>
+    <string name="intake_kind_hls">HLS 流</string>
+    <string name="intake_kind_dash">DASH 流</string>
+    <string name="intake_kind_archive">压缩包</string>
+    <string name="intake_kind_app">应用</string>
+    <string name="intake_kind_document">文档</string>
+    <string name="intake_kind_file">文件</string>
+    <string name="intake_field_file_name">文件名</string>
+    <string name="intake_field_save_to">保存到</string>
+    <string name="intake_field_checksum">校验值（可选）</string>
+    <string name="intake_metric_size">大小</string>
+    <string name="intake_metric_type">类型</string>
+    <string name="intake_metric_format">格式</string>
+    <string name="intake_metric_source">来源</string>
+    <string name="intake_metric_selected">已选</string>
+    <string name="intake_metric_total">总计</string>
+    <string name="intake_metric_files">文件</string>
+    <string name="intake_value_unknown">未知</string>
+    <string name="intake_section_quality">画质</string>
+    <string name="intake_section_files">文件</string>
+    <string name="intake_section_options">选项</string>
+    <string name="intake_option_connections">连接数</string>
+    <string name="intake_option_connections_summary">链接速度快时多连接更有效；部分服务器会限制连接数。</string>
+    <string name="intake_option_connections_single">单线程服务器：只能使用一个连接。</string>
+    <plurals name="intake_connections_value">
+        <item quantity="other">%d 个连接</item>
+    </plurals>
+    <string name="intake_option_wifi_only">仅限 Wi-Fi</string>
+    <string name="intake_option_wifi_only_all">全部仅限 Wi-Fi</string>
+    <string name="intake_option_wifi_only_summary">等待不计流量的网络后再传输</string>
+    <string name="intake_option_sequential">顺序下载</string>
+    <string name="intake_option_sequential_summary">按顺序获取分块，可边下边播</string>
+    <plurals name="intake_files_selected">
+        <item quantity="other">已选 %1$d / %2$d 个文件</item>
+    </plurals>
+    <plurals name="intake_folder_files">
+        <item quantity="other">%d 个文件</item>
+    </plurals>
+    <string name="intake_checksum_hint">sha256:、md5: 或纯十六进制，下载完成后校验</string>
+    <string name="intake_checksum_detected">已识别为 %1$s，下载后校验</string>
+    <string name="intake_checksum_not_hex">只能使用十六进制字符（0–9、a–f）</string>
+    <string name="intake_checksum_length">长度不对：SHA-256 为 64 位，MD5 为 32 位</string>
+    <string name="intake_checksum_algorithm">仅支持校验 SHA-256 和 MD5</string>
+    <string name="intake_problem_name">请输入文件名</string>
+    <string name="intake_problem_checksum">请修正或清空校验值</string>
+    <string name="intake_problem_nothing_selected">请至少选择一个文件</string>
+
+    <plurals name="intake_batch_title">
+        <item quantity="other">%d 个链接</item>
+    </plurals>
+    <string name="intake_batch_summary">就绪 %1$d · 探测中 %2$d · 失败 %3$d</string>
+    <string name="intake_batch_position">第 %1$d / %2$d 项</string>
+    <string name="intake_batch_waiting">正在探测 %d 项…</string>
+    <plurals name="intake_batch_failed_skipped">
+        <item quantity="other">%d 个链接失败，将被跳过</item>
+    </plurals>
+    <plurals name="intake_action_download_all">
+        <item quantity="other">全部下载（%d）</item>
+    </plurals>
+
+    <string name="intake_error_network">无法连接服务器</string>
+    <string name="intake_error_http">服务器拒绝了请求</string>
+    <string name="intake_error_expired">链接已过期</string>
+    <string name="intake_error_disk_full">存储空间不足</string>
+    <string name="intake_error_io">无法读写文件</string>
+    <string name="intake_error_unsupported">Shunt 无法下载此链接</string>
+    <string name="intake_error_permission">权限被拒绝</string>
+    <string name="intake_error_cancelled">已取消</string>
+    <string name="intake_error_unknown">出现问题</string>
+
+    <string name="intake_directory_title">保存位置</string>
+    <string name="intake_directory_field">文件夹路径</string>
+    <string name="intake_directory_browse">浏览</string>
+    <string name="intake_directory_default">默认</string>
+    <string name="intake_directory_will_create">将自动创建该文件夹</string>
+    <string name="intake_directory_not_writable">未授予“所有文件访问权限”时，Shunt 可能无法写入此处</string>
+    <string name="intake_directory_picker_unsupported">该位置没有对应的文件路径，请选择内部存储或 SD 卡上的文件夹。</string>
+    <string name="intake_path_empty">请输入文件夹</string>
+    <string name="intake_path_not_absolute">请使用以 / 开头的完整路径</string>
+    <string name="intake_path_invalid">路径中包含文件夹名不允许的字符</string>
+    <string name="intake_path_system">这是系统文件夹</string>
+
+    <string name="intake_action_continue">继续</string>
+    <string name="intake_action_paste">从剪贴板粘贴</string>
+    <string name="intake_action_open_torrent">打开 .torrent</string>
+    <string name="intake_action_cancel">取消</string>
+    <string name="intake_action_retry">重试</string>
+    <string name="intake_action_discard">放弃</string>
+    <string name="intake_action_change">更改</string>
+    <string name="intake_action_save">保存</string>
+    <string name="intake_action_ok">好</string>
+    <string name="intake_action_download_now">立即下载</string>
+    <string name="intake_action_download_this">下载此项</string>
+    <string name="intake_action_add_paused">添加但暂停</string>
+    <string name="intake_action_add_all_paused">全部添加但暂停</string>
+    <string name="intake_action_select_all">全选</string>
+    <string name="intake_action_select_none">全不选</string>
+    <string name="intake_action_expand">展开文件夹</string>
+    <string name="intake_action_collapse">收起文件夹</string>
+    <string name="intake_state_expanded">已展开</string>
+    <string name="intake_state_collapsed">已收起</string>
+    <string name="intake_action_back_to_list">返回列表</string>
+    <string name="intake_action_review">查看</string>
+    <string name="intake_action_remove_item">移除 %1$s</string>
+
+    <string name="intake_sniffer_address">地址</string>
+    <string name="intake_sniffer_address_hint">搜索或输入网址</string>
+    <string name="intake_sniffer_clear_address">清除地址</string>
+    <string name="intake_sniffer_close">关闭浏览器</string>
+    <string name="intake_sniffer_back">后退</string>
+    <string name="intake_sniffer_forward">前进</string>
+    <string name="intake_sniffer_reload">刷新</string>
+    <string name="intake_sniffer_stop">停止加载</string>
+    <string name="intake_sniffer_empty_title">打开网页以查找可下载内容</string>
+    <string name="intake_sniffer_empty_body">网页加载的视频、音频、压缩包和应用会出现在雷达按钮中。点击下载链接会直接在 Shunt 中打开。</string>
+    <string name="intake_sniffer_crashed">网页停止响应。</string>
+    <string name="intake_sniffer_unavailable">Android System WebView 缺失或已停用，无法打开浏览器。</string>
+    <string name="intake_sniffer_found_title">在此网页中找到</string>
+    <plurals name="intake_sniffer_found">
+        <item quantity="other">找到 %d 个资源</item>
+    </plurals>
+    <string name="intake_sniffer_clear">清空</string>
+    <string name="intake_sniffer_open_capture">在智能探测中打开</string>
+    <string name="intake_sniffer_blob">该网页在浏览器内部生成文件，没有可供 Shunt 获取的链接。</string>
+    <string name="intake_sniffer_added">已添加到下载</string>
+
+    <string name="intake_refresh_title">正在刷新过期链接</string>
+    <string name="intake_refresh_missing_task">该下载已不存在</string>
+    <string name="intake_refresh_instructions">打开文件所在的网页并重新开始下载。Shunt 会捕获新链接，并确认是同一个文件后继续下载。</string>
+    <string name="intake_refresh_webview_limits">Google 登录和部分人机验证无法在内嵌浏览器中使用。如遇阻碍，请在常用浏览器中复制下载链接并粘贴到这里。</string>
+    <string name="intake_refresh_show_help">显示说明</string>
+    <string name="intake_refresh_hide_help">隐藏说明</string>
+    <string name="intake_refresh_paste">粘贴链接</string>
+    <string name="intake_refresh_paste_title">粘贴新链接</string>
+    <string name="intake_refresh_paste_body">从任意浏览器复制下载链接。Shunt 会先确认它指向同一个文件，再继续下载。</string>
+    <string name="intake_refresh_paste_field">链接</string>
+    <string name="intake_refresh_paste_invalid">这不是 http、https 或磁力链接</string>
+    <string name="intake_refresh_candidate">发现新链接</string>
+    <string name="intake_refresh_use">使用此链接</string>
+    <string name="intake_refresh_not_this">不是这个</string>
+    <string name="intake_refresh_mismatch">该链接指向另一个文件</string>
+    <string name="intake_refresh_failed">无法刷新链接</string>
+    <string name="intake_refresh_keep_going">继续浏览，Shunt 会持续寻找正确的文件。</string>
+    <string name="intake_refresh_accepted">链接已刷新，下载将继续</string>
+</resources>

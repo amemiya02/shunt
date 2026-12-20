@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fallback for files MediaStore does not index (app-specific dirs, secondary volumes).
+    Nothing is reachable without an explicit per-URI grant: the provider is not exported.
+-->
+<paths>
+    <external-path name="external" path="." />
+    <external-files-path name="app_external" path="." />
+    <files-path name="app_internal" path="." />
+    <root-path name="volumes" path="." />
+</paths>

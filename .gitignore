@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+target/
+/engine/http/src/main/jniLibs/
+.DS_Store
+node_modules/
+*.keystore
+*.jks

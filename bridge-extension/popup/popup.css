@@ -1,0 +1,161 @@
+body {
+  min-width: 340px;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 0;
+}
+
+.top img {
+  border-radius: 8px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface-container);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--surface-container);
+  cursor: pointer;
+}
+
+.row.flat {
+  padding: 0;
+  background: transparent;
+}
+
+.row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.btn.wide {
+  width: 100%;
+}
+
+.btn.start {
+  align-self: flex-start;
+  margin-inline-start: -12px;
+}
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 0.9375rem/1.4 var(--font);
+}
+
+.inline-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+textarea {
+  resize: vertical;
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", monospace;
+  font-size: 0.875rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unit input {
+  max-width: 140px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sites li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding-inline-start: 14px;
+  border-radius: 20px;
+  background: var(--surface-container-high);
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  max-width: 100%;
+}
+
+.sites li span {
+  overflow-wrap: anywhere;
+}
+
+.sites button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.status {
+  min-height: 1.5em;
+  text-align: center;
+}

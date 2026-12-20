@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_channel_transfers">传输</string>
+    <string name="system_channel_transfers_desc">正在进行的下载及其速度</string>
+    <string name="system_channel_completed">已完成的下载</string>
+    <string name="system_channel_completed_desc">下载完成时提醒</string>
+    <string name="system_channel_updates">应用更新</string>
+    <string name="system_channel_updates_desc">可安装的 Shunt 新版本</string>
+
+    <plurals name="system_notif_downloading">
+        <item quantity="other">正在下载 %d 个文件</item>
+    </plurals>
+    <string name="system_notif_downloading_one">正在下载 %s</string>
+    <plurals name="system_notif_queued">
+        <item quantity="other">%d 个排队中</item>
+    </plurals>
+    <string name="system_notif_waiting_network">等待网络</string>
+    <plurals name="system_notif_waiting_count">
+        <item quantity="other">%d 个等待网络</item>
+    </plurals>
+    <plurals name="system_notif_seeding">
+        <item quantity="other">正在做种 %d 个种子</item>
+    </plurals>
+    <plurals name="system_notif_streaming">
+        <item quantity="other">正在向播放器串流 %d 个种子</item>
+    </plurals>
+    <string name="system_notif_processing_one">正在完成 %s</string>
+    <plurals name="system_notif_processing">
+        <item quantity="other">正在完成 %d 个下载</item>
+    </plurals>
+    <string name="system_notif_queue_title">下载已排队</string>
+    <string name="system_notif_down">↓ %s</string>
+    <string name="system_notif_up">↑ %s</string>
+    <string name="system_notif_percent">%d%%</string>
+    <string name="system_action_pause_all">全部暂停</string>
+    <string name="system_action_resume_all">全部继续</string>
+    <string name="system_notif_completed_title">下载完成</string>
+    <string name="system_notif_completed_text">%1$s · %2$s</string>
+
+    <string name="system_update_ready_title">更新已就绪</string>
+    <string name="system_update_ready_text">点按安装 Shunt %s</string>
+
+    <string name="system_msg_link_expired">链接已失效（HTTP %d），刷新链接后即可继续。</string>
+    <string name="system_msg_disk_full">可用空间不足：需要 %1$s，可用 %2$s。</string>
+    <string name="system_msg_checksum_mismatch">校验和不匹配：应为 %1$s，实际为 %2$s。</string>
+    <string name="system_msg_invalid_checksum">不是有效的 SHA-256 或 MD5 校验和：%s</string>
+    <string name="system_msg_unsupported_link">没有可下载此链接的引擎：%s</string>
+    <string name="system_msg_no_engine">没有可用于 %s 下载的引擎。</string>
+    <string name="system_msg_task_not_found">该下载已不存在。</string>
+    <string name="system_msg_remux_fallback">未能重新封装（%s），已按原格式保存，可直接播放。</string>
+    <string name="system_msg_remux_fallback_audio">未能重新封装（%s），音频已另存为视频旁的单独文件。</string>
+    <string name="system_msg_kept_private">无法移动到“下载”文件夹（%s），文件保留在应用存储中。</string>
+    <string name="system_msg_no_public_folder">已保留在应用存储中。授予存储权限后即可保存到“下载”文件夹。</string>
+    <string name="system_msg_update_package_mismatch">下载的更新不是 Shunt 安装包。</string>
+    <string name="system_msg_update_signature_mismatch">下载的更新与本应用的签名密钥不一致。</string>
+    <string name="system_msg_update_unreadable">无法读取下载的更新。</string>
+    <string name="system_msg_update_incomplete">更新未完整下载。</string>
+    <string name="system_msg_update_failed">更新失败：%s</string>
+</resources>

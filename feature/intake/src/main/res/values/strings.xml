@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Launcher / share targets -->
+    <string name="intake_activity_label">Download with Shunt</string>
+    <string name="intake_process_text_label">Download with Shunt</string>
+    <string name="intake_tile_label">Shunt capture</string>
+    <string name="intake_tile_subtitle">Links on clipboard</string>
+    <string name="intake_shortcut_short">Capture link</string>
+    <string name="intake_shortcut_long">Download links from the clipboard</string>
+    <string name="intake_nothing_to_download">Nothing Shunt can download was shared</string>
+    <string name="intake_clipboard_empty">No link on the clipboard</string>
+    <plurals name="intake_added_toast">
+        <item quantity="one">Added %d download to Shunt</item>
+        <item quantity="other">Added %d downloads to Shunt</item>
+    </plurals>
+
+    <!-- Entry -->
+    <string name="intake_entry_title">New download</string>
+    <string name="intake_entry_subtitle">Paste a link, or several — one per line for a batch.</string>
+    <string name="intake_entry_field">Links</string>
+    <string name="intake_entry_placeholder">https://… or magnet:?…</string>
+    <string name="intake_entry_hint">http, https and magnet links</string>
+    <plurals name="intake_entry_found">
+        <item quantity="one">%d link found</item>
+        <item quantity="other">%d links found</item>
+    </plurals>
+
+    <!-- Probing -->
+    <string name="intake_probing">Probing the server…</string>
+    <string name="intake_probing_magnet">Fetching torrent metadata…</string>
+    <string name="intake_magnet_wait">Asking peers for the file list. This can take up to 90 seconds.</string>
+    <string name="intake_magnet_slow">Still waiting — few peers seem to have this torrent right now.</string>
+
+    <!-- Result -->
+    <string name="intake_badge_resume_ready">Resume Ready</string>
+    <string name="intake_badge_resume_ready_summary">Splits across connections and picks up where it left off.</string>
+    <string name="intake_badge_single_stream">Single Stream</string>
+    <string name="intake_badge_single_stream_summary">The server ignores range requests: one connection, and an interruption starts over.</string>
+    <string name="intake_kind_torrent">Torrent</string>
+    <string name="intake_kind_video">Video</string>
+    <string name="intake_kind_audio">Audio</string>
+    <string name="intake_kind_hls">HLS stream</string>
+    <string name="intake_kind_dash">DASH stream</string>
+    <string name="intake_kind_archive">Archive</string>
+    <string name="intake_kind_app">App</string>
+    <string name="intake_kind_document">Document</string>
+    <string name="intake_kind_file">File</string>
+    <string name="intake_field_file_name">File name</string>
+    <string name="intake_field_save_to">Save to</string>
+    <string name="intake_field_checksum">Expected checksum (optional)</string>
+    <string name="intake_metric_size">Size</string>
+    <string name="intake_metric_type">Type</string>
+    <string name="intake_metric_format">Format</string>
+    <string name="intake_metric_source">Source</string>
+    <string name="intake_metric_selected">Selected</string>
+    <string name="intake_metric_total">Total</string>
+    <string name="intake_metric_files">Files</string>
+    <string name="intake_value_unknown">Unknown</string>
+    <string name="intake_section_quality">Quality</string>
+    <string name="intake_section_files">Files</string>
+    <string name="intake_section_options">Options</string>
+    <string name="intake_option_connections">Connections</string>
+    <string name="intake_option_connections_summary">More connections help on fast links; some servers throttle many.</string>
+    <string name="intake_option_connections_single">Single-stream server: one connection only.</string>
+    <plurals name="intake_connections_value">
+        <item quantity="one">%d connection</item>
+        <item quantity="other">%d connections</item>
+    </plurals>
+    <string name="intake_option_wifi_only">Wi-Fi only</string>
+    <string name="intake_option_wifi_only_all">Wi-Fi only for all</string>
+    <string name="intake_option_wifi_only_summary">Wait for an unmetered network before transferring</string>
+    <string name="intake_option_sequential">Sequential download</string>
+    <string name="intake_option_sequential_summary">Fetch pieces in order so you can play while it downloads</string>
+    <plurals name="intake_files_selected">
+        <item quantity="one">%1$d of %2$d file selected</item>
+        <item quantity="other">%1$d of %2$d files selected</item>
+    </plurals>
+    <plurals name="intake_folder_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="intake_checksum_hint">sha256:, md5: or bare hex — checked once the file is complete</string>
+    <string name="intake_checksum_detected">%1$s detected — verified after download</string>
+    <string name="intake_checksum_not_hex">Use hexadecimal digits only (0–9, a–f)</string>
+    <string name="intake_checksum_length">Wrong length: SHA-256 has 64 digits, MD5 has 32</string>
+    <string name="intake_checksum_algorithm">Only SHA-256 and MD5 can be verified</string>
+    <string name="intake_problem_name">Enter a file name</string>
+    <string name="intake_problem_checksum">Fix or clear the checksum</string>
+    <string name="intake_problem_nothing_selected">Select at least one file</string>
+
+    <!-- Batch -->
+    <plurals name="intake_batch_title">
+        <item quantity="one">%d link</item>
+        <item quantity="other">%d links</item>
+    </plurals>
+    <string name="intake_batch_summary" tools:ignore="PluralsCandidate">%1$d ready · %2$d probing · %3$d failed</string>
+    <string name="intake_batch_position">%1$d of %2$d</string>
+    <string name="intake_batch_waiting">Probing %d…</string>
+    <plurals name="intake_batch_failed_skipped">
+        <item quantity="one">%d link failed and will be skipped</item>
+        <item quantity="other">%d links failed and will be skipped</item>
+    </plurals>
+    <plurals name="intake_action_download_all">
+        <item quantity="one">Download %d</item>
+        <item quantity="other">Download all %d</item>
+    </plurals>
+
+    <!-- Errors -->
+    <string name="intake_error_network">Couldn\'t reach the server</string>
+    <string name="intake_error_http">The server refused the request</string>
+    <string name="intake_error_expired">The link has expired</string>
+    <string name="intake_error_disk_full">Not enough storage space</string>
+    <string name="intake_error_io">Couldn\'t read or write the file</string>
+    <string name="intake_error_unsupported">Shunt can\'t download this link</string>
+    <string name="intake_error_permission">Permission denied</string>
+    <string name="intake_error_cancelled">Cancelled</string>
+    <string name="intake_error_unknown">Something went wrong</string>
+
+    <!-- Folder -->
+    <string name="intake_directory_title">Save location</string>
+    <string name="intake_directory_field">Folder path</string>
+    <string name="intake_directory_browse">Browse</string>
+    <string name="intake_directory_default">Default</string>
+    <string name="intake_directory_will_create">The folder will be created</string>
+    <string name="intake_directory_not_writable">Shunt may not be allowed to write here without all-files access</string>
+    <string name="intake_directory_picker_unsupported">That location has no file path. Pick a folder on internal storage or an SD card.</string>
+    <string name="intake_path_empty">Enter a folder</string>
+    <string name="intake_path_not_absolute">Use a full path starting with /</string>
+    <string name="intake_path_invalid">The path contains characters a folder can\'t have</string>
+    <string name="intake_path_system">That\'s a system folder</string>
+
+    <!-- Actions -->
+    <string name="intake_action_continue">Continue</string>
+    <string name="intake_action_paste">Paste from clipboard</string>
+    <string name="intake_action_open_torrent">Open .torrent</string>
+    <string name="intake_action_cancel">Cancel</string>
+    <string name="intake_action_retry">Retry</string>
+    <string name="intake_action_discard">Discard</string>
+    <string name="intake_action_change">Change</string>
+    <string name="intake_action_save">Save</string>
+    <string name="intake_action_ok">OK</string>
+    <string name="intake_action_download_now">Download now</string>
+    <string name="intake_action_download_this">Download this</string>
+    <string name="intake_action_add_paused">Add paused</string>
+    <string name="intake_action_add_all_paused">Add all paused</string>
+    <string name="intake_action_select_all">All</string>
+    <string name="intake_action_select_none">None</string>
+    <string name="intake_action_expand">Expand folder</string>
+    <string name="intake_action_collapse">Collapse folder</string>
+    <string name="intake_state_expanded">Expanded</string>
+    <string name="intake_state_collapsed">Collapsed</string>
+    <string name="intake_action_back_to_list">Back to the list</string>
+    <string name="intake_action_review">Review</string>
+    <string name="intake_action_remove_item">Remove %1$s</string>
+
+    <!-- Sniffer -->
+    <string name="intake_sniffer_address">Address</string>
+    <string name="intake_sniffer_address_hint">Search or type a URL</string>
+    <string name="intake_sniffer_clear_address">Clear address</string>
+    <string name="intake_sniffer_close">Close browser</string>
+    <string name="intake_sniffer_back">Back</string>
+    <string name="intake_sniffer_forward">Forward</string>
+    <string name="intake_sniffer_reload">Reload</string>
+    <string name="intake_sniffer_stop">Stop loading</string>
+    <string name="intake_sniffer_empty_title">Open a page to look for downloads</string>
+    <string name="intake_sniffer_empty_body">Videos, audio, archives and apps the page loads appear behind the radar button. Tapping a download link opens it in Shunt.</string>
+    <string name="intake_sniffer_crashed">The page stopped responding.</string>
+    <string name="intake_sniffer_unavailable">Android System WebView is missing or disabled, so the browser can\'t open.</string>
+    <string name="intake_sniffer_found_title">Found on this page</string>
+    <plurals name="intake_sniffer_found">
+        <item quantity="one">%d resource found</item>
+        <item quantity="other">%d resources found</item>
+    </plurals>
+    <string name="intake_sniffer_clear">Clear</string>
+    <string name="intake_sniffer_open_capture">Open in Smart Probe</string>
+    <string name="intake_sniffer_blob">This page builds the file inside the browser, so there is no link Shunt could fetch.</string>
+    <string name="intake_sniffer_added">Added to downloads</string>
+
+    <!-- Link refresh -->
+    <string name="intake_refresh_title">Refreshing an expired link</string>
+    <string name="intake_refresh_missing_task">This download no longer exists</string>
+    <string name="intake_refresh_instructions">Open the page the file came from and start the download again. Shunt catches the new link and checks it is the same file before resuming.</string>
+    <string name="intake_refresh_webview_limits">Google sign-in and some anti-bot checks refuse to work in an embedded browser. If you get stuck, copy the download link in your usual browser and paste it here.</string>
+    <string name="intake_refresh_show_help">Show instructions</string>
+    <string name="intake_refresh_hide_help">Hide instructions</string>
+    <string name="intake_refresh_paste">Paste link</string>
+    <string name="intake_refresh_paste_title">Paste a new link</string>
+    <string name="intake_refresh_paste_body">Copy the download link from any browser. Shunt checks it points at the same file before resuming.</string>
+    <string name="intake_refresh_paste_field">Link</string>
+    <string name="intake_refresh_paste_invalid">That isn\'t an http, https or magnet link</string>
+    <string name="intake_refresh_candidate">New link found</string>
+    <string name="intake_refresh_use">Use this link</string>
+    <string name="intake_refresh_not_this">Not this</string>
+    <string name="intake_refresh_mismatch">That link is a different file</string>
+    <string name="intake_refresh_failed">Couldn\'t refresh the link</string>
+    <string name="intake_refresh_keep_going">Keep browsing; Shunt keeps watching for the right file.</string>
+    <string name="intake_refresh_accepted">Link refreshed — the download resumes</string>
+</resources>

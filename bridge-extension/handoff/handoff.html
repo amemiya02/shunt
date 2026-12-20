@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="handoffTitle">Shunt Bridge</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="handoff.css">
+  <script type="module" src="handoff.js"></script>
+</head>
+<body>
+  <main class="handoff" aria-live="polite">
+    <img class="mark" src="../icons/icon-96.png" alt="" width="64" height="64">
+    <h1 id="title" data-i18n="handoffOpening"></h1>
+    <p id="subject" class="subject"></p>
+    <p id="message" class="hint"></p>
+    <p id="cookieNotice" class="banner" hidden data-i18n="handoffCookiesDropped"></p>
+    <div class="actions">
+      <a id="open" class="btn filled" hidden data-i18n="handoffOpen"></a>
+      <button id="keep" class="btn tonal" type="button" hidden data-i18n="handoffKeep"></button>
+      <button id="browser" class="btn outlined" type="button" hidden data-i18n="handoffInBrowser"></button>
+      <button id="close" class="btn text" type="button" data-i18n="handoffClose"></button>
+    </div>
+    <p id="help" class="hint help" hidden data-i18n="handoffHelp"></p>
+  </main>
+</body>
+</html>

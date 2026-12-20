@@ -1,0 +1,164 @@
+{
+  "extName": {
+    "message": "Shunt Bridge"
+  },
+  "extDescription": {
+    "message": "把浏览器里的下载交给安卓设备上的 Shunt 下载管理器。"
+  },
+  "actionTitle": {
+    "message": "Shunt Bridge"
+  },
+  "badgeOff": {
+    "message": "关"
+  },
+  "menuSendToShunt": {
+    "message": "用 Shunt 下载"
+  },
+  "accessNeeded": {
+    "message": "Bridge 需要访问所有网站，才能发现下载并读取下载所需的 Cookie。"
+  },
+  "accessGrant": {
+    "message": "允许访问"
+  },
+  "accessDenied": {
+    "message": "浏览器未授予访问权限。"
+  },
+  "catchUnavailable": {
+    "message": "此浏览器不允许扩展拦截下载。请使用下方的发送按钮或链接菜单。"
+  },
+  "enabledTitle": {
+    "message": "接管下载"
+  },
+  "enabledSub": {
+    "message": "自动把下载交给 Shunt"
+  },
+  "sendHeading": {
+    "message": "发送到 Shunt"
+  },
+  "sendTab": {
+    "message": "发送当前标签页地址"
+  },
+  "pastePlaceholder": {
+    "message": "粘贴链接或磁力链接"
+  },
+  "pasteSend": {
+    "message": "发送"
+  },
+  "siteTitle": {
+    "message": "在 $HOST$ 上接管下载",
+    "placeholders": {
+      "host": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "siteSub": {
+    "message": "关闭后，此网站的下载仍由浏览器处理"
+  },
+  "rulesHeading": {
+    "message": "规则"
+  },
+  "thresholdLabel": {
+    "message": "最小文件大小"
+  },
+  "unitMb": {
+    "message": "MB"
+  },
+  "thresholdHint": {
+    "message": "更小的文件留给浏览器。大小未知的文件总会发送。填 0 表示全部发送。"
+  },
+  "extensionsLabel": {
+    "message": "同时接管这些文件类型"
+  },
+  "extensionsHint": {
+    "message": "浏览器本可直接打开的文件（视频、音乐），文件名以这些扩展名结尾时也会发送。用逗号分隔。"
+  },
+  "extensionsReset": {
+    "message": "恢复默认类型"
+  },
+  "cookiesTitle": {
+    "message": "附带 Cookie"
+  },
+  "cookiesPrivacy": {
+    "message": "网站的 Cookie 只交给本机上的 Shunt，让需要登录的下载也能正常进行。"
+  },
+  "excludedHeading": {
+    "message": "排除的网站"
+  },
+  "excludedEmpty": {
+    "message": "没有排除的网站。"
+  },
+  "excludePlaceholder": {
+    "message": "example.com"
+  },
+  "excludeAdd": {
+    "message": "添加"
+  },
+  "excludeRemove": {
+    "message": "移除 $SITE$",
+    "placeholders": {
+      "site": { "content": "$1", "example": "example.com" }
+    }
+  },
+  "excludeInvalid": {
+    "message": "这不是有效的网站名。"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "errorUnsupported": {
+    "message": "Shunt 只能下载 http(s) 和磁力链接。此项目没有这样的地址（例如 blob: 或 data: 地址）。"
+  },
+  "errorSendFailed": {
+    "message": "无法交出链接，请重试。"
+  },
+  "errorNoLinkInText": {
+    "message": "粘贴的内容里没有 http(s) 或磁力链接。"
+  },
+  "errorNoLink": {
+    "message": "选中的文字里没有 http(s) 或磁力链接。"
+  },
+  "errorTooLong": {
+    "message": "即使去掉 Cookie，这个链接也太长，无法交给 Shunt。"
+  },
+  "handoffTitle": {
+    "message": "正在发送到 Shunt"
+  },
+  "handoffOpening": {
+    "message": "正在打开 Shunt…"
+  },
+  "handoffOpen": {
+    "message": "在 Shunt 中打开"
+  },
+  "handoffKeep": {
+    "message": "保留此标签页"
+  },
+  "handoffInBrowser": {
+    "message": "改用浏览器下载"
+  },
+  "handoffClose": {
+    "message": "关闭"
+  },
+  "handoffHelp": {
+    "message": "没有反应？请确认已安装 Shunt，并在浏览器询问时允许其在应用中打开链接。"
+  },
+  "handoffCookiesDropped": {
+    "message": "为了让链接足够短，已省略 Cookie。如果下载需要登录，可能会失败。"
+  },
+  "handoffSent": {
+    "message": "已发送到 Shunt"
+  },
+  "handoffClosing": {
+    "message": "此标签页即将关闭。"
+  },
+  "handoffExpired": {
+    "message": "没有可发送的内容"
+  },
+  "handoffExpiredHint": {
+    "message": "这次交接已过期，请在页面上重新发起。"
+  },
+  "handoffFailed": {
+    "message": "无法发送到 Shunt"
+  },
+  "handoffInBrowserStarted": {
+    "message": "正在用浏览器下载"
+  }
+}

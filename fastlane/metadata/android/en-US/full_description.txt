@@ -1,0 +1,48 @@
+Shunt is an open-source download manager. A Kotlin control plane schedules transfers; native engines move the bytes: a Rust engine for HTTP, HLS and DASH, and libtorrent for BitTorrent.
+
+<b>HTTP(S) downloads</b>
+<ul>
+<li>Segmented downloads over several connections with dynamic work stealing, so one slow connection does not hold up the end of a download.</li>
+<li>Interrupted downloads continue from where they stopped, even after the app was killed or the phone restarted.</li>
+<li>Expired links: when the server starts refusing (401, 403, 410), the task waits with its data kept. Give it a fresh link, or let the built-in sniffer reopen the page and catch one; Shunt checks that it is the same file before continuing.</li>
+<li>Probing a link never uses up single-use download links.</li>
+<li>Per-task connection count, download and upload limits, custom User-Agent, HTTP or SOCKS5 proxy, optional SHA-256 / MD5 verification.</li>
+</ul>
+
+<b>Streams</b>
+<ul>
+<li>HLS and DASH without DRM: choose a quality, download the segments and get a regular MP4, remuxed on the device.</li>
+</ul>
+
+<b>BitTorrent</b>
+<ul>
+<li>Magnet links and .torrent files, file selection, DHT, peer list, optional seeding.</li>
+<li>Play while downloading: sequential mode with first/last-piece priority and a local stream any video player can open.</li>
+</ul>
+
+<b>Getting links into Shunt</b>
+<ul>
+<li>Share sheet and text selection menu.</li>
+<li>Browsers and apps that hand downloads to an external downloader, with cookies and Referer when they provide them.</li>
+<li>Quick Settings tile and launcher shortcut that read links from the clipboard.</li>
+<li>Shunt Bridge, a browser extension for Firefox for Android that catches downloads and hands them over.</li>
+<li>A sniffer that lists the media and file requests a web page makes.</li>
+</ul>
+
+<b>Background</b>
+<ul>
+<li>Runs as a user-initiated data transfer job on Android 14+ and as a foreground service on older versions.</li>
+<li>Queue with a concurrency limit, Wi-Fi-only tasks, pause on metered networks, waiting for connectivity.</li>
+</ul>
+
+Light, dark and AMOLED themes with dynamic colour; English and Simplified Chinese.
+
+<b>Limitations</b>
+<ul>
+<li>No DRM-protected streams, and no live streams.</li>
+<li>Remuxing uses Android's MediaMuxer, not FFmpeg: stream copy to MP4, no transcoding.</li>
+<li>The sniffer is a WebView and cannot see media assembled in memory (blob: URLs).</li>
+<li>No LAN / remote-control mode yet.</li>
+</ul>
+
+Shunt is free software under the GNU GPL, version 3 or later.

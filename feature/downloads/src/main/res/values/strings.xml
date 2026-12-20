@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Top area -->
+    <string name="downloads_title_active">Active</string>
+    <string name="downloads_title_completed">Completed</string>
+    <string name="downloads_new">New</string>
+    <string name="downloads_new_download">New download</string>
+    <string name="downloads_pause_all">Pause all</string>
+    <string name="downloads_resume_all">Resume all</string>
+    <string name="downloads_aggregate_down">↓ %1$s</string>
+    <string name="downloads_aggregate_up">↑ %1$s</string>
+    <string name="downloads_idle">Idle</string>
+    <plurals name="downloads_running_count">
+        <item quantity="one">%d running</item>
+        <item quantity="other">%d running</item>
+    </plurals>
+    <plurals name="downloads_completed_summary">
+        <item quantity="one">%1$d file · %2$s</item>
+        <item quantity="other">%1$d files · %2$s</item>
+    </plurals>
+    <plurals name="downloads_selected_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <string name="downloads_clear_selection">Clear selection</string>
+    <string name="downloads_select_all">Select all</string>
+
+    <!-- Actions -->
+    <string name="downloads_pause">Pause</string>
+    <string name="downloads_resume">Resume</string>
+    <string name="downloads_retry">Retry</string>
+    <string name="downloads_refresh_link">Refresh link</string>
+    <string name="downloads_open">Open</string>
+    <string name="downloads_share">Share</string>
+    <string name="downloads_copy_link">Copy link</string>
+    <string name="downloads_remove">Remove</string>
+    <string name="downloads_remove_ellipsis">Remove…</string>
+    <string name="downloads_more_options">More options</string>
+    <string name="downloads_back">Back</string>
+    <string name="downloads_close_details">Close details</string>
+    <string name="downloads_select">Select</string>
+    <string name="downloads_show_details">Show details</string>
+    <string name="downloads_play_while_downloading">Play while downloading</string>
+
+    <!-- Status -->
+    <string name="downloads_status_queued">Queued</string>
+    <string name="downloads_status_running">Downloading</string>
+    <string name="downloads_status_paused">Paused</string>
+    <string name="downloads_status_waiting_network">Waiting for network</string>
+    <string name="downloads_status_needs_refresh">Link expired</string>
+    <string name="downloads_status_postprocessing">Finalizing</string>
+    <string name="downloads_status_seeding">Seeding</string>
+    <string name="downloads_status_completed">Completed</string>
+    <string name="downloads_status_failed">Failed</string>
+
+    <!-- Telemetry -->
+    <string name="downloads_progress_of">%1$s / %2$s</string>
+    <string name="downloads_percent">%1$s%%</string>
+    <string name="downloads_connections_short">%1$d conn</string>
+    <plurals name="downloads_peers_short">
+        <item quantity="one">%d peer</item>
+        <item quantity="other">%d peers</item>
+    </plurals>
+    <string name="downloads_eta_left">%1$s left</string>
+    <string name="downloads_unknown_size">Size unknown</string>
+    <string name="downloads_separator">" · "</string>
+    <string name="downloads_bar_state">%1$s, %2$s</string>
+
+    <!-- Errors -->
+    <string name="downloads_error_network_title">Connection lost</string>
+    <string name="downloads_error_network_body">The network dropped during the transfer. Retrying picks up from the last saved byte.</string>
+    <string name="downloads_error_http_title">Server refused the request</string>
+    <string name="downloads_error_http_body">The server answered with an error status. It is often temporary — retry in a moment.</string>
+    <string name="downloads_error_expired_title">Link expired</string>
+    <string name="downloads_error_expired_body">The server no longer accepts this link (401/403/410). Get a fresh link from the original page; progress is kept.</string>
+    <string name="downloads_error_disk_title">Storage full</string>
+    <string name="downloads_error_disk_body">There isn\'t enough free space to continue. Free up space, then retry.</string>
+    <string name="downloads_error_io_title">Couldn\'t write the file</string>
+    <string name="downloads_error_io_body">Writing to storage failed. Check that the download folder is still available, then retry.</string>
+    <string name="downloads_error_changed_title">File changed on the server</string>
+    <string name="downloads_error_changed_body">The remote file no longer matches the part already downloaded. Refresh the link to check it, or remove the task and start over.</string>
+    <string name="downloads_error_unsupported_title">Not supported</string>
+    <string name="downloads_error_unsupported_body">Shunt can\'t download this kind of resource.</string>
+    <string name="downloads_error_cancelled_title">Stopped</string>
+    <string name="downloads_error_cancelled_body">The transfer was stopped before it finished.</string>
+    <string name="downloads_error_checksum_title">Checksum mismatch</string>
+    <string name="downloads_error_checksum_body">The finished file doesn\'t match the expected checksum — it may be corrupted or altered. Download it again.</string>
+    <string name="downloads_error_permission_title">No access to the folder</string>
+    <string name="downloads_error_permission_body">Shunt can\'t write to the download folder. Check storage access in Settings, then retry.</string>
+    <string name="downloads_error_unknown_title">Something went wrong</string>
+    <string name="downloads_error_unknown_body">The transfer stopped unexpectedly. Retrying usually helps.</string>
+
+    <!-- Empty states -->
+    <string name="downloads_empty_active_title">Nothing in flight</string>
+    <string name="downloads_empty_active_hint">Paste a link, share one from your browser, or open a magnet.</string>
+    <string name="downloads_empty_completed_title">No finished downloads yet</string>
+    <string name="downloads_empty_completed_hint">Finished files land here, ready to open or share.</string>
+    <string name="downloads_detail_placeholder">Select a download to see its telemetry</string>
+
+    <!-- Remove dialog -->
+    <plurals name="downloads_remove_title">
+        <item quantity="one">Remove this download?</item>
+        <item quantity="other">Remove %d downloads?</item>
+    </plurals>
+    <plurals name="downloads_remove_body">
+        <item quantity="one">The task leaves the list. Its file stays on disk unless you delete it too.</item>
+        <item quantity="other">The tasks leave the list. Their files stay on disk unless you delete them too.</item>
+    </plurals>
+    <string name="downloads_remove_delete_files">Also delete downloaded files</string>
+    <string name="downloads_remove_and_delete">Remove and delete</string>
+    <string name="downloads_cancel">Cancel</string>
+
+    <!-- Detail -->
+    <string name="downloads_detail_title">Details</string>
+    <string name="downloads_stat_size">Size</string>
+    <string name="downloads_stat_downloaded">Downloaded</string>
+    <string name="downloads_stat_speed">Speed</string>
+    <string name="downloads_stat_eta">Time left</string>
+    <string name="downloads_stat_connections">Connections</string>
+    <string name="downloads_stat_elapsed">Elapsed</string>
+    <string name="downloads_stat_peers">Peers</string>
+    <string name="downloads_stat_seeds">Seeds</string>
+    <string name="downloads_stat_upload">Upload</string>
+    <string name="downloads_stat_uploaded">Uploaded</string>
+    <string name="downloads_stat_ratio">Ratio</string>
+    <string name="downloads_stat_resumable">Resumable</string>
+    <string name="downloads_stat_chunks">Chunks</string>
+    <string name="downloads_yes">Yes</string>
+    <string name="downloads_no_single_stream">No · single stream</string>
+    <string name="downloads_field_save_path">Save path</string>
+    <string name="downloads_field_source">Source URL</string>
+    <string name="downloads_field_page">Page</string>
+    <string name="downloads_field_sha256">SHA-256</string>
+    <string name="downloads_field_expected">Expected checksum</string>
+    <string name="downloads_copy_value">Copy %1$s</string>
+    <string name="downloads_checksum_verified">Verified</string>
+    <string name="downloads_checksum_mismatch">Mismatch</string>
+    <string name="downloads_checksum_pending">Checked on completion</string>
+    <string name="downloads_speed_header">Speed · last 60 s</string>
+    <string name="downloads_speed_now">Now %1$s</string>
+    <string name="downloads_speed_peak">Peak %1$s</string>
+    <string name="downloads_speed_axis_start">−60 s</string>
+    <string name="downloads_speed_axis_end">now</string>
+    <string name="downloads_speed_a11y">Download speed over the last minute. Current %1$s, peak %2$s.</string>
+    <string name="downloads_segments_header">Segments</string>
+    <plurals name="downloads_segments_summary">
+        <item quantity="one">%1$d segment · %2$d active</item>
+        <item quantity="other">%1$d segments · %2$d active</item>
+    </plurals>
+    <string name="downloads_segment_index">#%1$d</string>
+    <string name="downloads_segment_range">%1$s – %2$s</string>
+    <string name="downloads_segment_active">Active</string>
+    <string name="downloads_peers_header">Peers</string>
+    <string name="downloads_peers_empty">No peers connected right now</string>
+    <string name="downloads_peers_error">Couldn\'t load peers</string>
+    <string name="downloads_kind_http">HTTP</string>
+    <string name="downloads_kind_hls">HLS stream</string>
+    <string name="downloads_kind_dash">DASH stream</string>
+    <string name="downloads_kind_torrent">BitTorrent</string>
+    <string name="downloads_kind_sequential">sequential</string>
+    <string name="downloads_error_detail">Engine message</string>
+
+    <!-- Messages -->
+    <string name="downloads_msg_no_app">No app can open this file</string>
+    <string name="downloads_msg_no_player">No app can play this stream</string>
+    <string name="downloads_msg_missing">The file is no longer on disk</string>
+    <string name="downloads_msg_folder">This download is a folder: %1$s</string>
+    <string name="downloads_msg_copied">Copied</string>
+    <string name="downloads_msg_no_stream">Streaming isn\'t ready yet</string>
+    <string name="downloads_share_title">Share file</string>
+    <string name="downloads_clip_label_link">Download link</string>
+</resources>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+
+    <string name="settings_section_storage">Storage</string>
+    <string name="settings_section_transfers">Transfers</string>
+    <string name="settings_section_network">Network</string>
+    <string name="settings_section_torrent">BitTorrent</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_background">Background</string>
+    <string name="settings_section_browser">Browser integration</string>
+    <string name="settings_section_about">About</string>
+
+    <string name="settings_action_save">Save</string>
+    <string name="settings_action_cancel">Cancel</string>
+    <string name="settings_action_close">Close</string>
+    <string name="settings_action_grant">Grant</string>
+    <string name="settings_action_allow">Allow</string>
+    <string name="settings_action_manage">Manage</string>
+    <string name="settings_action_add">Add</string>
+    <string name="settings_action_retry">Retry</string>
+    <string name="settings_status_granted">Granted</string>
+    <string name="settings_status_not_granted">Not granted</string>
+    <string name="settings_status_ok">All set</string>
+    <string name="settings_value_default">Default</string>
+    <string name="settings_opens_browser">Opens in your browser</string>
+
+    <!-- Storage -->
+    <string name="settings_all_files">All-files access</string>
+    <string name="settings_storage_permission">Storage permission</string>
+    <string name="settings_storage_mode_shared">Files go straight to a shared folder such as Download/Shunt, where other apps can open them and where they stay if you uninstall Shunt.</string>
+    <string name="settings_storage_mode_app">Without this access, files download inside Shunt\'s app folder (Android/data/app.shunt) and are moved to the public Download/Shunt folder when they finish. Large files are copied once at that point and briefly need twice the space.</string>
+    <string name="settings_root">Download folder</string>
+    <string name="settings_root_default_shared">Default — Download/Shunt</string>
+    <string name="settings_root_default_app">Default — moved to Download/Shunt when finished</string>
+    <string name="settings_root_title">Download folder</string>
+    <string name="settings_root_field">Folder path</string>
+    <string name="settings_root_browse">Browse…</string>
+    <string name="settings_root_choice_default">Default</string>
+    <string name="settings_root_choice_app">App folder</string>
+    <string name="settings_root_default_hint">Leave empty for the default: written straight to Download/Shunt with all-files access, otherwise downloaded in the app folder and moved to Download/Shunt when finished</string>
+    <string name="settings_root_custom_hint">New downloads go here; existing ones stay where they are</string>
+    <string name="settings_root_picker_unsupported">That location has no file path. Pick a folder on internal storage or an SD card.</string>
+    <string name="settings_path_empty">Enter a folder</string>
+    <string name="settings_path_not_absolute">Use a full path starting with /</string>
+    <string name="settings_path_invalid">The path contains characters a folder can\'t have</string>
+    <string name="settings_path_system">That\'s a system folder</string>
+    <string name="settings_categorize">Sort into folders</string>
+    <string name="settings_categorize_summary">Video, Audio, Archives, Apps, Docs, Images, Torrents and Other</string>
+
+    <!-- Transfers -->
+    <string name="settings_max_tasks">Simultaneous downloads</string>
+    <string name="settings_max_tasks_summary">Others wait in the queue</string>
+    <plurals name="settings_tasks_value">
+        <item quantity="one">%d download at a time</item>
+        <item quantity="other">%d downloads at a time</item>
+    </plurals>
+    <string name="settings_connections">Connections per download</string>
+    <string name="settings_connections_summary">Default for new downloads; single-stream servers always get one</string>
+    <plurals name="settings_connections_value">
+        <item quantity="one">%d connection</item>
+        <item quantity="other">%d connections</item>
+    </plurals>
+    <string name="settings_download_limit">Download speed limit</string>
+    <string name="settings_upload_limit">Upload speed limit</string>
+    <string name="settings_upload_limit_summary">torrents only</string>
+    <string name="settings_speed_unlimited">Unlimited</string>
+    <string name="settings_speed_custom">Custom</string>
+    <string name="settings_speed_custom_field">Limit</string>
+    <string name="settings_speed_custom_hint">Whole number of kilobytes per second</string>
+
+    <!-- Network -->
+    <string name="settings_wifi_only">Wi-Fi only by default</string>
+    <string name="settings_wifi_only_summary">New downloads wait for an unmetered network; you can change it per download</string>
+    <string name="settings_pause_metered">Pause on metered networks</string>
+    <string name="settings_pause_metered_summary">Pause everything the moment the connection becomes metered, such as a hotspot</string>
+    <string name="settings_user_agent">User agent</string>
+    <string name="settings_user_agent_field">User-Agent header</string>
+    <string name="settings_user_agent_hint">Leave empty for Shunt\'s default. Links caught from a browser keep that browser\'s own.</string>
+    <string name="settings_user_agent_device">This phone\'s browser</string>
+    <string name="settings_user_agent_control">Line breaks and control characters aren\'t allowed</string>
+    <plurals name="settings_user_agent_too_long">
+        <item quantity="one">Keep it to %d character</item>
+        <item quantity="other">Keep it to %d characters or fewer</item>
+    </plurals>
+    <string name="settings_proxy">Proxy</string>
+    <string name="settings_proxy_direct">Direct connection</string>
+    <string name="settings_proxy_field">Proxy URL</string>
+    <string name="settings_proxy_hint">scheme://[user:password@]host:port — HTTP, HTTPS or SOCKS. Empty for direct.</string>
+    <string name="settings_proxy_missing_scheme">Start with a scheme such as socks5:// or http://</string>
+    <string name="settings_proxy_unsupported_scheme">Supported schemes: %s</string>
+    <string name="settings_proxy_missing_host">Add a host name or IP address</string>
+    <string name="settings_proxy_invalid_host">That isn\'t a valid host name or IP address</string>
+    <string name="settings_proxy_missing_port">Add a port, e.g. :1080</string>
+    <string name="settings_proxy_invalid_port">The port must be a number from 1 to 65535</string>
+    <string name="settings_proxy_path">A proxy address has no path, query or fragment</string>
+
+    <!-- BitTorrent -->
+    <string name="settings_seed">Seed after download</string>
+    <string name="settings_seed_summary">Keep sharing finished torrents until you pause them</string>
+    <string name="settings_torrent_connections">Peer connections</string>
+    <string name="settings_torrent_connections_summary">Upper limit across all torrents</string>
+    <plurals name="settings_peers_value">
+        <item quantity="one">%d peer connection</item>
+        <item quantity="other">%d peer connections</item>
+    </plurals>
+    <string name="settings_dht">DHT</string>
+    <string name="settings_dht_summary">Find peers without trackers. Most magnet links need it.</string>
+
+    <!-- Appearance -->
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic colour</string>
+    <string name="settings_dynamic_color_summary">Take colours from your wallpaper</string>
+    <string name="settings_amoled">Pure black</string>
+    <string name="settings_amoled_summary">Black backgrounds in the dark theme, for OLED screens</string>
+
+    <!-- Background -->
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_on">On — progress and finished downloads</string>
+    <string name="settings_notifications_off">Off — you won\'t see progress, and Android may stop downloads sooner</string>
+    <string name="settings_battery">Battery optimisation</string>
+    <string name="settings_battery_unrestricted">Unrestricted — downloads keep running in the background</string>
+    <string name="settings_battery_optimised">Optimised — Android may pause long downloads in the background</string>
+    <string name="settings_keepalive_app_info">App info</string>
+    <string name="settings_keepalive_more">More on dontkillmyapp.com</string>
+    <string name="settings_keepalive_xiaomi">Keep downloads alive on Xiaomi, Redmi and POCO</string>
+    <string name="settings_keepalive_oppo">Keep downloads alive on OPPO, realme and OnePlus</string>
+    <string name="settings_keepalive_vivo">Keep downloads alive on vivo and iQOO</string>
+    <string name="settings_keepalive_huawei">Keep downloads alive on Huawei and Honor</string>
+    <string name="settings_keepalive_samsung">Keep downloads alive on Samsung</string>
+    <string name="settings_keepalive_other">Keep downloads alive in the background</string>
+    <string-array name="settings_keepalive_xiaomi_steps">
+        <item>Settings › Apps › Manage apps › Shunt: turn on Autostart.</item>
+        <item>On the same page, open Battery saver (or Battery) and choose No restrictions.</item>
+        <item>Open Recents, long-press Shunt and tap the lock so clearing Recents leaves it running.</item>
+    </string-array>
+    <string-array name="settings_keepalive_oppo_steps">
+        <item>Settings › Apps › App management › Shunt › Battery usage: allow background activity and auto launch.</item>
+        <item>If Settings › Battery › More settings lists Optimise battery use, set Shunt to Don\'t optimise.</item>
+        <item>Lock Shunt in Recents (pull down on its card, or use its menu) so it isn\'t cleared.</item>
+    </string-array>
+    <string-array name="settings_keepalive_vivo_steps">
+        <item>Settings › Battery › Background power consumption management › Shunt: Allow.</item>
+        <item>Allow Shunt in the Autostart list (Settings › Apps, or i Manager › App manager).</item>
+        <item>Lock Shunt in Recents so it isn\'t cleared.</item>
+    </string-array>
+    <string-array name="settings_keepalive_huawei_steps">
+        <item>Settings › Battery › App launch › Shunt: switch to Manage manually.</item>
+        <item>In the dialog keep Auto-launch, Secondary launch and Run in background on.</item>
+        <item>Lock Shunt in Recents so it isn\'t cleared.</item>
+    </string-array>
+    <string-array name="settings_keepalive_samsung_steps">
+        <item>Settings › Apps › Shunt › Battery: choose Unrestricted.</item>
+        <item>Settings › Battery › Background usage limits: make sure Shunt is not in Sleeping or Deep sleeping apps.</item>
+    </string-array>
+    <string-array name="settings_keepalive_other_steps">
+        <item>Allow Shunt to ignore battery optimisation with the row above.</item>
+        <item>If downloads still stop when the screen is off, your phone maker may add its own limits; dontkillmyapp.com has the steps.</item>
+    </string-array>
+
+    <!-- Browser integration -->
+    <string name="settings_browser_howto_title">Send downloads from your browser</string>
+    <string-array name="settings_browser_howto">
+        <item>Share a link to Shunt, or select text and choose Download with Shunt.</item>
+        <item>Browsers that can hand downloads to an external app show Shunt as a choice when a download starts.</item>
+        <item>Chrome keeps downloads to itself: use Share there, or copy the link and tap the Shunt capture tile.</item>
+    </string-array>
+    <string name="settings_bridge">Shunt Bridge extension</string>
+    <string name="settings_bridge_summary">For browsers with extension support: hands downloads to Shunt together with their cookies and referrer</string>
+    <string name="settings_tile">Quick Settings tile</string>
+    <string name="settings_tile_name">Shunt capture</string>
+    <string name="settings_tile_summary">Copy a link anywhere, then tap Shunt capture in Quick Settings</string>
+    <string name="settings_tile_added">Tile added to Quick Settings</string>
+    <string name="settings_sniffer">Find downloads on a page</string>
+    <string name="settings_sniffer_summary">Open a page in Shunt\'s browser and pick from the media and files it loads</string>
+
+    <!-- About -->
+    <string name="settings_version">Version</string>
+    <string name="settings_auto_update">Check for updates automatically</string>
+    <string name="settings_auto_update_summary">Look for new releases on GitHub now and then</string>
+    <string name="settings_update_check">Check for updates</string>
+    <string name="settings_update_check_summary">Look for a newer release on GitHub</string>
+    <string name="settings_update_checking">Checking for updates…</string>
+    <string name="settings_update_latest">You have the latest version</string>
+    <string name="settings_update_check_failed">Couldn\'t check for updates</string>
+    <string name="settings_update_install_failed">Couldn\'t install the update</string>
+    <string name="settings_update_available">Version %s is available</string>
+    <string name="settings_update_more">Show all notes</string>
+    <string name="settings_update_less">Show less</string>
+    <string name="settings_update_page">Release page</string>
+    <string name="settings_update_install">Download and install</string>
+    <string name="settings_update_downloading">Downloading %s</string>
+    <string name="settings_update_verify_note">The signature is checked against this app before Android\'s installer opens.</string>
+    <string name="settings_update_installer">Version %s is ready to install</string>
+    <string name="settings_update_installer_summary">Confirm in Android\'s installer. Tap to open it again.</string>
+    <string name="settings_licenses">Open-source licences</string>
+    <string name="settings_licenses_summary">Shunt is free software under GPL-3.0</string>
+    <string name="settings_licenses_title">Open-source licences</string>
+    <string name="settings_licenses_body">Shunt is licensed under the GNU GPL v3 and builds on these projects:</string>
+    <string name="settings_licenses_full">Source and notices</string>
+    <string name="settings_source">Source code</string>
+</resources>
